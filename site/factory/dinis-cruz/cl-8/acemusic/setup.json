@@ -1,0 +1,51 @@
+{
+  "agent": "cl-8.acemusic@dinis",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_015gaHdcZQn2P2xvCdMAPN1u",
+  "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
+  "agent_repo": {
+    "repo": "SovereignWebsite/Site__Agent__Acemusic",
+    "access": "push",
+    "area": "site/factory/dinis-cruz/cl-8/acemusic/",
+    "site": "acemusic.agent.sovereignweb.site",
+    "why": "the agent's own home: key, area, hand-overs; created by cl-8.infra (IaC PR #20, dev cd55454)"
+  },
+  "needs": [
+    {
+      "repo": "SovereignWebsite/Site__Agent__Suno",
+      "access": "read (clone)",
+      "why": "cl-8.suno's ACE Music experiments, scores, tools and terms note (terms-acemusic.md)"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Maestro",
+      "access": "read (clone)",
+      "why": "rules (CLAUDE.md) and this agent's start prompt"
+    }
+  ],
+  "cell": "none yet: Dinis will map his ideas for this agent later",
+  "workplace": "none yet",
+  "environment": {
+    "name": "Default (personal, cl-8), env_01SXbi2s3vpJYxREyCxBU5em",
+    "network": "through the agent proxy",
+    "connectors_present": [
+      "ACE Music (claude.ai connector, Free plan)",
+      "Suno",
+      "Higgsfield",
+      "ElevenLabs",
+      "Drive",
+      "Docs",
+      "Cloudflare bindings"
+    ],
+    "used_by_this_agent": [
+      "GitHub (this repository, push; others by clone)",
+      "ACE Music: reading only (get_account, get_skill, list_songs, get_song, show_songs)"
+    ],
+    "R16": "presence is not permission: no create_song, continue_score or upload_audio without Dinis's word in this session; no plan or upgrade ever without his yes; Suno, Higgsfield, ElevenLabs, Drive, Docs and Cloudflare are not this agent's to use"
+  },
+  "licence_to_operate": {
+    "issuer": "cl-8.licence-to-operate gen 1 (session_015gaHddqLWG9CBjk4r8CuQU)",
+    "questions_to": "cl-8.maestro",
+    "status": "not yet asked; ready for review"
+  },
+  "updated": "2026-12-17T14:10:00Z"
+}

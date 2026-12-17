@@ -1,0 +1,19 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "agent": "cl-8.acemusic@dinis",
+  "generation": 1,
+  "account": "cl-8",
+  "cell": "none yet (Dinis to map)",
+  "session": "https://claude.ai/code/session_015gaHdcZQn2P2xvCdMAPN1u",
+  "started_by": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
+  "at": "2026-12-17T13:57Z",
+  "home": "SovereignWebsite/Site__Agent__Acemusic, site/factory/dinis-cruz/cl-8/acemusic/",
+  "checks": [
+    {"group": "identity", "id": "name", "label": "Name as signed and session title", "status": "done", "evidence": {"commit": "74ba6eb", "trailer": "Agent: cl-8.acemusic@dinis"}, "note": "title set with set_session_title"},
+    {"group": "identity", "id": "key", "label": "Key published alone in its own commit", "status": "done", "evidence": {"commit": "74ba6eb", "file": "site/keys/cl-8.acemusic.json", "signing_fingerprint": "sha256:c6dcb982bc1aec26"}},
+    {"group": "area", "id": "area", "label": "Area written and listed", "status": "done", "evidence": {"files": ["setup.json", "role.md", "agent.json", "now.md", "restart.md", "messages.md", "spend.md", "ace-music.md"], "index": "site/factory/index.json"}},
+    {"group": "access", "id": "r16", "label": "Connectors used within grant", "status": "done", "note": "ACE Music read only; nothing spent; other connectors unused"},
+    {"group": "licence", "id": "lto", "label": "Licence to Operate", "status": "open", "note": "setup.json and role.md ready for cl-8.licence-to-operate gen 1's reviewers"}
+  ]
+}

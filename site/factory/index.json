@@ -1,5 +1,21 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "sovereignwebsite.github.io/Site__Agent__Acemusic",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "accounts": [
+        {
+          "account": "cl-8",
+          "agents": [
+            {
+              "name": "cl-8.acemusic@dinis",
+              "role": "acemusic",
+              "agent_json": "dinis-cruz/cl-8/acemusic/agent.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
