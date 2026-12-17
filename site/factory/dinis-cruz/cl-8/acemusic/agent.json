@@ -32,6 +32,7 @@
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Acemusic",
     "platform": "SovereignWebsite/Site__Platform__AceMusic (requested)",
-    "delivery": "SovereignWeb-Site/Site__Delivery__F-00NN__Classical-Mashups (requested)"
-  }
+    "delivery": "SovereignWeb-Site/Site__Delivery__F-0045__Classical-Mashups (proposed F-0045, awaiting cl-4 confirmation and Dinis's IaC merge)"
+  },
+  "budget": "first week 30 to 60 USD of agent usage, stop at 60 (cl-8.services.conductor brief); ACE credits only on Dinis's yes per experiment after his paid plan"
 }
