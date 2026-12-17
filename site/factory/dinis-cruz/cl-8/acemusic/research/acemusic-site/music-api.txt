@@ -1,0 +1,226 @@
+ACE Music API | Music Generation API for Developers
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+ACE Music API
+The world's top AI music generation
+for your product.
+Put the top-ranked music model in your app, workflow or agent. Create an API key and start generating songs.
+Get your API key
+View Doc →
+V1: Ranked #1 on the industry-standard Benchmark
+ACE Music v1 ranks first on Artificial Analysis’s vocal music leaderboard with 1160 Elo, ahead of Suno v6. Evaluators compare songs generated from the same prompt and choose the one they prefer without knowing which model made it.
+ACE Music v1
+Flagship model
+V1.1 Preview: Even better
+ACE Music v1.1 Preview is our newest model. It generates songs from melodies and scores as well as from text and lyrics, and plans the music in notation before it generates the audio. Both models are available through the API.
+ACE Music v1.1 Preview
+Latest model
+1.
+ACE Music v1
+1160
+2.
+Suno v6
+1144
+3.
+Suno v6-mini
+1132
+4.
+Mureka V9.5
+1101
+5.
+Mureka V9
+1063
+6.
+Lyria 3.5
+1050
+Source:
+Artificial Analysis
+(opens in a new tab)
+, AA-Music-Vocal v1.1 leaderboard. Bars start at 950 Elo.
+Audio showcase
+Hear what the API returns.
+Five songs generated with ACE Music v1: vocals, arrangement and mix, each from one request.
+Use cases
+What you can build.
+Text to song
+Send a style and lyrics, or only an idea, and get back a complete song with vocals, arrangement and mix.
+Text to instrumental
+Describe a genre, mood or scene and get a track without vocals: background music for videos, games and apps.
+Cover and remix
+Keep a song’s melody and lyrics and generate it again in another voice, genre or tempo.
+Mashup
+Splice the melodies and lyrics of several songs into one score, then generate it as a single new song.
+Melody control
+Every melody is a score your product can read and edit. Give your users control of each note, or have a coding agent edit the melody directly.
+Compose from chords and MIDI
+Start from a chord progression or a MIDI file and generate the song around it. Give your users note-level control, or have a coding agent compose directly.
+Build with an agent
+Build music products with Claude Code and Codex.
+Coding agents such as Claude Code, Codex and Cursor can write the ACE Music API integration for you. Describe the music feature you want, and the agent writes the requests, waits for the song and handles the audio file.
+Teams use this to add song generation to an app, score a video automatically, or prototype a music product in an afternoon.
+Create an API key on the Developer page.
+Set it as the
+ACE_MUSIC_API_KEY
+environment variable.
+Paste the prompt into your coding agent.
+Prompt for your coding agent
+Help me build with the ACE Music API. The API documents are at https://acemusic.ai/api-docs/ — read them first, starting with the Quickstart. My API key is in the ACE_API_KEY environment variable. Then write a small script that generates a song from a style and lyrics, waits until it is ready, and saves the audio file.
+Get your API key
+Want your assistant to make music in a chat instead? Use the
+ACE Music MCP server
+.
+ACE Music API FAQ
+What is the ACE Music API?
+The ACE Music API lets your product generate music with ACE Music’s models. Your code sends a request, such as a style and lyrics, and receives a finished song.
+Which models can I use through the API?
+ACE Music v1 generates songs from text descriptions and lyrics. ACE Music v1.1 Preview generates songs from melodies and scores. Tools such as score transcription and audio upload are available as well.
+What does the number-one ranking refer to?
+It refers to Artificial Analysis’s AA-Music-Vocal v1.1 leaderboard. The result reflects blind listening preferences for vocal music, not separate rankings for every genre or feature.
+How do I get an API key?
+Log in to ACE Music, open the Developer page and create a key on the API Keys tab. You can create several keys, one for each app or environment.
+How is API usage billed?
+The API is pay as you go. You top up API credits and each request spends credits according to the model or tool it uses. Prices are listed on the API Pricing tab of the Developer page.
+Can I build with Claude Code, Codex or Cursor?
+Yes. Give your coding agent an API key and a short prompt, and it can write the integration: a script, a backend endpoint or a feature in your app. An example prompt is on this page.
+ACE MUSIC API
+Start building with music.
+Log in, create an API key and make your first request.
+You act like a zombie
+Just tell me what you seek
+How crazy
+How crazy
+That’s not
+Get your API key
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Français
+Deutsch
+हिन्दी
+Bahasa Indonesia
+한국어
+Português (Brasil)
+Português (Portugal)
+Русский
+Türkçe
+Tiếng Việt
+ไทย
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

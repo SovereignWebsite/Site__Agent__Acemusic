@@ -1,0 +1,4193 @@
+{
+  "info": {
+    "title": "ACE Music API",
+    "contact": {
+      "email": "api@acemusic.ai"
+    },
+    "version": "2026-12-17",
+    "description": "Generate a complete song with vocals from a style description and lyrics, read the beats, chords, key, sections and score out of an existing song, or extract its lyrics and a style description. Tasks are asynchronous: submit, poll about every 5 seconds, then download the results.\n\nFull guide: https://api.acemusic.ai/v1/guide?lang=en (Chinese: https://api.acemusic.ai/v1/guide).\n\nPrices are set in the AceMusic console (this spec doesn't list amounts). Check charges and balances in the console. song_generate is billed per song, score_transcribe, song_describe and upload per request. Failed tasks are not charged.\n\nConcurrency is capped per account, separately for song_generate (both models combined), score_transcribe, song_describe and uploads in progress; the caps depend on the account tier and are set in the AceMusic console. Over the cap: 429 with `retry_after_sec`.\n\nRetention: download links in results 7 days, tasks 7 days after they end, uploads 7 days.\n\n`error.message` and `warnings` are human-readable notes in English; branch on `status`, `error.type`, `error.retryable` and `error.code` instead."
+  },
+  "paths": {
+    "/v1/guide": {
+      "get": {
+        "summary": "Read the API guide",
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Markdown guide."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: `lang` is neither `zh` nor `en`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "enum": [
+                "zh",
+                "en"
+              ],
+              "type": "string",
+              "default": "zh"
+            },
+            "required": false,
+            "description": "`zh` (default) for Chinese, `en` for English."
+          }
+        ],
+        "description": "The full guide as Markdown. No API key needed.",
+        "operationId": "getGuide",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "import os, requests\n\nheaders = {}\nresponse = requests.get('https://api.acemusic.ai/v1/guide?lang=en', headers=headers, timeout=300)\nresponse.raise_for_status()\nprint(response.text)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nconst headers = {};\nconst response = await fetch(\"https://api.acemusic.ai/v1/guide?lang=en\", {\n  method: \"GET\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.text());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "curl --fail-with-body --silent --show-error --max-time 300 -X GET \"https://api.acemusic.ai/v1/guide?lang=en\"\n"
+          }
+        ]
+      }
+    },
+    "/v1/tasks": {
+      "get": {
+        "summary": "List recent tasks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskList"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "One page of tasks."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: `limit` isn't an integer from 1 to 100, or `cursor` isn't a `next_cursor` returned by this endpoint."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "Items per page (default 20)."
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "`next_cursor` from the previous page, unchanged."
+          }
+        ],
+        "description": "Your account's tasks from newest to oldest, only those that can still be queried (up to 7 days after they end) — use it to recover a lost `task_id`. Each item has only `task_id`, `capability`, `status` and `created_at`; get the result with `GET /v1/tasks/{task_id}`. Free. If `next_cursor` isn't null, pass it unchanged as `cursor` for the next (older) page; a page can hold fewer than `limit` items.",
+        "operationId": "listTasks",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "# Python 3.10+. Install requests. Set ACE_API_KEY before running.\nimport json, os\nimport requests\nbase = os.environ.get('ACE_API_BASE_URL', 'https://api.acemusic.ai').rstrip('/')\nheaders = {'Authorization': f\"Bearer {os.environ['ACE_API_KEY']}\"}\ncursor = None\nseen = set()\nwhile True:\n    params = {'limit': 20}\n    if cursor is not None:\n        params['cursor'] = cursor\n    response = requests.get(f'{base}/v1/tasks', headers=headers, params=params, timeout=30)\n    response.raise_for_status()  # On 429, wait retry_after_sec and retry with a valid key.\n    page = response.json()\n    for task in page['tasks']:\n        print(json.dumps(task))  # Use GET /v1/tasks/{task_id} to retrieve its result.\n    cursor = page['next_cursor']\n    if cursor is None:\n        break\n    if not isinstance(cursor, str) or not cursor or cursor in seen:\n        raise RuntimeError('Invalid or repeated pagination cursor')\n    seen.add(cursor)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+. Set ACE_API_KEY before running.\nconst base = (process.env.ACE_API_BASE_URL || 'https://api.acemusic.ai').replace(/\\/$/, '');\nif (!process.env.ACE_API_KEY) throw new Error('Set ACE_API_KEY');\nconst seen = new Set();\nlet cursor = null;\nwhile (true) {\n  const url = new URL(`${base}/v1/tasks`);\n  url.searchParams.set('limit', '20');\n  if (cursor !== null) url.searchParams.set('cursor', cursor);\n  const response = await fetch(url, {\n    headers: {Authorization: `Bearer ${process.env.ACE_API_KEY}`},\n    signal: AbortSignal.timeout(30000),\n  });\n  if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\n  const page = await response.json();\n  for (const task of page.tasks) console.log(JSON.stringify(task));\n  cursor = page.next_cursor;\n  if (cursor === null) break;\n  if (typeof cursor !== 'string' || !cursor || seen.has(cursor)) throw new Error('Invalid or repeated pagination cursor');\n  seen.add(cursor);\n}\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "#!/usr/bin/env bash\n# Requires bash, curl and jq. Set ACE_API_KEY before running.\nset -euo pipefail\n: \"${ACE_API_KEY:?Set ACE_API_KEY}\"\nBASE=\"${ACE_API_BASE_URL:-https://api.acemusic.ai}\"\nBASE=\"${BASE%/}\"\nCURSOR=''\nSEEN=()\nwhile true; do\n  QUERY=(--data-urlencode 'limit=20')\n  if [[ -n \"$CURSOR\" ]]; then QUERY+=(--data-urlencode \"cursor=$CURSOR\"); fi\n  PAGE=$(curl --fail-with-body --silent --show-error --max-time 30 --get \\\n    \"$BASE/v1/tasks\" -H \"Authorization: Bearer $ACE_API_KEY\" \"${QUERY[@]}\")\n  jq -c '.tasks[]' <<< \"$PAGE\"\n  jq -e 'has(\"next_cursor\")' <<< \"$PAGE\" >/dev/null\n  if [[ $(jq -r '.next_cursor == null' <<< \"$PAGE\") == true ]]; then break; fi\n  CURSOR=$(jq -er '.next_cursor | select(type == \"string\" and length > 0)' <<< \"$PAGE\")\n  for OLD in \"${SEEN[@]+${SEEN[@]}}\"; do\n    if [[ \"$OLD\" == \"$CURSOR\" ]]; then echo 'Repeated pagination cursor' >&2; exit 1; fi\n  done\n  SEEN+=(\"$CURSOR\")\ndone\n"
+          }
+        ]
+      },
+      "post": {
+        "summary": "Submit a song generation, transcription or song-description task",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmittedTask"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Accepted (also returned when the same `Idempotency-Key` and body are retried: the original task)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: a `Content-Type` other than `application/json`, malformed JSON, a bad or unknown parameter, a malformed `Idempotency-Key`, or an `audio_url` that isn't your own upload or a download link from your own task result. `message` says what to fix. Not charged."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "insufficient_credit"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Insufficient API balance (insufficient_credit). Top up before retrying."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`), or the feature isn't enabled (`code` = `model_not_enabled`; the AceMusic console is authoritative)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "conflict"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`conflict`: the first request with this `Idempotency-Key` is still being processed. Wait `retry_after_sec`, then retry with the same key and the same body."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: request body larger than 256 KB."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: this `Idempotency-Key` was already used with a different body. Use a different key for each distinct request."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: the account's in-flight cap for this feature is reached, or the service is busy. Wait `retry_after_sec`, then submit again. Not charged. Also after more than 20 failed API key checks from the same source within a minute (for the rest of that minute); wait `retry_after_sec`. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_error` (usually retryable): a temporary processing error, or the outcome of this submission couldn't be confirmed. If `retryable` is true, resubmit as is with the same `Idempotency-Key`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_timeout`: timed out. If `retryable` is true, resubmit as is with the same `Idempotency-Key`."
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\u0021-\\u007e]+$",
+              "maxLength": 255,
+              "minLength": 1
+            },
+            "required": false,
+            "description": "Strongly recommended. 1–255 printable ASCII characters (0x21–0x7E: no spaces or control characters), e.g. a UUID. Scoped to your account (all keys of the account share it) and kept for 24 hours. Retrying with the same key and the same body returns the original task (`202`, same `task_id`) — no duplicate task, no double charge. The same key with a different body: `422`. While the first request is still being processed (or its outcome isn't settled yet): `409`, retry later with the same key and body. A request rejected without creating a task (`400`, `402`, `403`, `429`, `503` …) doesn't use the key up. One key, one task: to submit again after a task `failed`, use a new key. A malformed key: `400`."
+          }
+        ],
+        "description": "All three features use this endpoint; pick the request shape by `capability`. The body is JSON, at most 256 KB. Unknown fields in the body or in `params` are rejected with `400`. The price of the task is held at submission and charged only on success. Each song_generate request makes exactly 1 song. See the `Idempotency-Key` header for safe retries. With the same Idempotency-Key and identical body, concurrent submissions create one task. A pending submission can return 409. Wait retry_after_sec and retry unchanged. Once created, the same task ID is returned with 202.",
+        "operationId": "submitTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitTask"
+              },
+              "examples": {
+                "stream": {
+                  "value": {
+                    "params": {
+                      "model": "acemusic1.0",
+                      "lyrics": "[Verse]\nNeon lights on the boulevard\n[Chorus]\nWe are the night",
+                      "stream": true,
+                      "caption": "Upbeat 80s synth pop, bright female vocal, punchy drums"
+                    },
+                    "capability": "song_generate"
+                  },
+                  "summary": "Enable playback during generation"
+                },
+                "abcScore": {
+                  "value": {
+                    "params": {
+                      "abc": "X:1\nT:\nM:4/4\nL:1/8\nQ:1/4=90\nV: Vocal\nV: Ins\nK:C\n% intro\nV: Vocal\n\"C\"z8|\"G\"z8|\nV: Ins\nc2e2g2e2|B2d2g2d2|\n% verse\nV: Vocal\n\"C\"z2E2G2A2|\"F\"A2G2E4|\"Am\"z2E2G2A2|\"G\"B2A2G4|\nV: Ins\nZ4|\n% chorus\nV: Vocal\n\"F\"c4A4|\"G\"B4G4|\"Am\"z2c2B2A2|\"G\"A2G4z2|\nV: Ins\nZ4|\n% outro\nV: Vocal\n\"C\"z8|\"C\"z8|\nV: Ins\nc2G2E2C2|C8|\n",
+                      "model": "acemusic1.1-preview",
+                      "lyrics": "[Verse]\nThe river knows my name\nIt carries every flame\n[Chorus]\nHold on, hold on\nTill the night is gone",
+                      "caption": "Gentle acoustic folk, warm male vocal, fingerpicked guitar, soft strings"
+                    },
+                    "capability": "song_generate"
+                  },
+                  "summary": "Generate a song from an ABC score"
+                },
+                "lyricsTiming": {
+                  "value": {
+                    "params": {
+                      "model": "acemusic1.0",
+                      "lyrics": "[Verse]\nThe river knows my name\nIt carries every flame",
+                      "caption": "Gentle acoustic folk, warm male vocal, fingerpicked guitar",
+                      "duration_sec": 30,
+                      "with_timestamps": true
+                    },
+                    "capability": "song_generate"
+                  },
+                  "summary": "Generate with lyric timestamps"
+                },
+                "song_describe": {
+                  "value": {
+                    "params": {
+                      "audio_url": "https://api.acemusic.ai/v1/uploads/REPLACE_WITH_YOUR_UPLOAD_ID"
+                    },
+                    "capability": "song_describe"
+                  }
+                },
+                "song_generate": {
+                  "value": {
+                    "params": {
+                      "model": "acemusic1.0",
+                      "lyrics": "[Verse]\nA new day begins",
+                      "caption": "Warm acoustic pop with gentle vocals",
+                      "duration_sec": 60
+                    },
+                    "capability": "song_generate"
+                  }
+                },
+                "score_transcribe": {
+                  "value": {
+                    "params": {
+                      "audio_url": "https://api.acemusic.ai/v1/uploads/REPLACE_WITH_YOUR_UPLOAD_ID"
+                    },
+                    "capability": "score_transcribe"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "song_generate · python",
+            "source": "import os, requests, uuid\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nheaders[\"Idempotency-Key\"] = os.environ.get(\"ACE_IDEMPOTENCY_KEY\") or str(uuid.uuid4())\nprint(\"Idempotency-Key:\", headers[\"Idempotency-Key\"])\nbody = {\n  \"capability\": \"song_generate\",\n  \"params\": {\n    \"model\": \"acemusic1.1-preview\",\n    \"caption\": \"Lo-fi hip hop, mellow male vocal, dusty drums, warm Rhodes\",\n    \"lyrics\": \"[Verse]\\nCoffee on the window sill\\n[Chorus]\\nTake it slow, take it slow\",\n    \"formats\": [\n      \"mp3\",\n      \"wav\"\n    ]\n  }\n}\nresponse = requests.post('https://api.acemusic.ai/v1/tasks', headers=headers, json=body, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "song_generate · javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nimport { randomUUID } from \"node:crypto\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nheaders[\"Idempotency-Key\"] = process.env.ACE_IDEMPOTENCY_KEY || randomUUID();\nconsole.log(\"Idempotency-Key:\", headers[\"Idempotency-Key\"]);\nheaders[\"Content-Type\"] = \"application/json\";\nconst body = {\n  \"capability\": \"song_generate\",\n  \"params\": {\n    \"model\": \"acemusic1.1-preview\",\n    \"caption\": \"Lo-fi hip hop, mellow male vocal, dusty drums, warm Rhodes\",\n    \"lyrics\": \"[Verse]\\nCoffee on the window sill\\n[Chorus]\\nTake it slow, take it slow\",\n    \"formats\": [\n      \"mp3\",\n      \"wav\"\n    ]\n  }\n};\nconst response = await fetch(\"https://api.acemusic.ai/v1/tasks\", {\n  method: \"POST\", headers, signal: AbortSignal.timeout(300000),\n  body: JSON.stringify(body)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "song_generate · bash",
+            "source": "IDEMPOTENCY_KEY=\"${ACE_IDEMPOTENCY_KEY:-$(uuidgen)}\"\nprintf 'Idempotency-Key: %s\\n' \"$IDEMPOTENCY_KEY\"\ncurl --fail-with-body --silent --show-error --max-time 300 -X POST \"https://api.acemusic.ai/v1/tasks\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -H \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary @- <<'JSON'\n{\n  \"capability\": \"song_generate\",\n  \"params\": {\n    \"model\": \"acemusic1.1-preview\",\n    \"caption\": \"Lo-fi hip hop, mellow male vocal, dusty drums, warm Rhodes\",\n    \"lyrics\": \"[Verse]\\nCoffee on the window sill\\n[Chorus]\\nTake it slow, take it slow\",\n    \"formats\": [\n      \"mp3\",\n      \"wav\"\n    ]\n  }\n}\nJSON\n"
+          },
+          {
+            "lang": "python",
+            "label": "score_transcribe · python",
+            "source": "import os, requests, uuid\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nheaders[\"Idempotency-Key\"] = os.environ.get(\"ACE_IDEMPOTENCY_KEY\") or str(uuid.uuid4())\nprint(\"Idempotency-Key:\", headers[\"Idempotency-Key\"])\nbody = {\n  \"capability\": \"score_transcribe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n}\nresponse = requests.post('https://api.acemusic.ai/v1/tasks', headers=headers, json=body, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "score_transcribe · javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nimport { randomUUID } from \"node:crypto\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nheaders[\"Idempotency-Key\"] = process.env.ACE_IDEMPOTENCY_KEY || randomUUID();\nconsole.log(\"Idempotency-Key:\", headers[\"Idempotency-Key\"]);\nheaders[\"Content-Type\"] = \"application/json\";\nconst body = {\n  \"capability\": \"score_transcribe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n};\nconst response = await fetch(\"https://api.acemusic.ai/v1/tasks\", {\n  method: \"POST\", headers, signal: AbortSignal.timeout(300000),\n  body: JSON.stringify(body)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "score_transcribe · bash",
+            "source": "IDEMPOTENCY_KEY=\"${ACE_IDEMPOTENCY_KEY:-$(uuidgen)}\"\nprintf 'Idempotency-Key: %s\\n' \"$IDEMPOTENCY_KEY\"\ncurl --fail-with-body --silent --show-error --max-time 300 -X POST \"https://api.acemusic.ai/v1/tasks\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -H \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary @- <<'JSON'\n{\n  \"capability\": \"score_transcribe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n}\nJSON\n"
+          },
+          {
+            "lang": "python",
+            "label": "song_describe · python",
+            "source": "import os, requests, uuid\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nheaders[\"Idempotency-Key\"] = os.environ.get(\"ACE_IDEMPOTENCY_KEY\") or str(uuid.uuid4())\nprint(\"Idempotency-Key:\", headers[\"Idempotency-Key\"])\nbody = {\n  \"capability\": \"song_describe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n}\nresponse = requests.post('https://api.acemusic.ai/v1/tasks', headers=headers, json=body, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "song_describe · javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nimport { randomUUID } from \"node:crypto\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nheaders[\"Idempotency-Key\"] = process.env.ACE_IDEMPOTENCY_KEY || randomUUID();\nconsole.log(\"Idempotency-Key:\", headers[\"Idempotency-Key\"]);\nheaders[\"Content-Type\"] = \"application/json\";\nconst body = {\n  \"capability\": \"song_describe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n};\nconst response = await fetch(\"https://api.acemusic.ai/v1/tasks\", {\n  method: \"POST\", headers, signal: AbortSignal.timeout(300000),\n  body: JSON.stringify(body)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "song_describe · bash",
+            "source": "IDEMPOTENCY_KEY=\"${ACE_IDEMPOTENCY_KEY:-$(uuidgen)}\"\nprintf 'Idempotency-Key: %s\\n' \"$IDEMPOTENCY_KEY\"\ncurl --fail-with-body --silent --show-error --max-time 300 -X POST \"https://api.acemusic.ai/v1/tasks\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -H \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary @- <<'JSON'\n{\n  \"capability\": \"song_describe\",\n  \"params\": {\n    \"audio_url\": \"<YOUR_UPLOAD_URL>\"\n  }\n}\nJSON\n"
+          },
+          {
+            "lang": "python",
+            "label": "ABC score · python",
+            "source": "import os, requests, uuid\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nheaders[\"Idempotency-Key\"] = os.environ.get(\"ACE_IDEMPOTENCY_KEY\") or str(uuid.uuid4())\nprint(\"Idempotency-Key:\", headers[\"Idempotency-Key\"])\nbody = {\n  \"params\": {\n    \"abc\": \"X:1\\nT:\\nM:4/4\\nL:1/8\\nQ:1/4=90\\nV: Vocal\\nV: Ins\\nK:C\\n% intro\\nV: Vocal\\n\\\"C\\\"z8|\\\"G\\\"z8|\\nV: Ins\\nc2e2g2e2|B2d2g2d2|\\n% verse\\nV: Vocal\\n\\\"C\\\"z2E2G2A2|\\\"F\\\"A2G2E4|\\\"Am\\\"z2E2G2A2|\\\"G\\\"B2A2G4|\\nV: Ins\\nZ4|\\n% chorus\\nV: Vocal\\n\\\"F\\\"c4A4|\\\"G\\\"B4G4|\\\"Am\\\"z2c2B2A2|\\\"G\\\"A2G4z2|\\nV: Ins\\nZ4|\\n% outro\\nV: Vocal\\n\\\"C\\\"z8|\\\"C\\\"z8|\\nV: Ins\\nc2G2E2C2|C8|\\n\",\n    \"model\": \"acemusic1.1-preview\",\n    \"lyrics\": \"[Verse]\\nThe river knows my name\\nIt carries every flame\\n[Chorus]\\nHold on, hold on\\nTill the night is gone\",\n    \"caption\": \"Gentle acoustic folk, warm male vocal, fingerpicked guitar, soft strings\"\n  },\n  \"capability\": \"song_generate\"\n}\nresponse = requests.post('https://api.acemusic.ai/v1/tasks', headers=headers, json=body, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "ABC score · javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nimport { randomUUID } from \"node:crypto\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nheaders[\"Idempotency-Key\"] = process.env.ACE_IDEMPOTENCY_KEY || randomUUID();\nconsole.log(\"Idempotency-Key:\", headers[\"Idempotency-Key\"]);\nheaders[\"Content-Type\"] = \"application/json\";\nconst body = {\n  \"params\": {\n    \"abc\": \"X:1\\nT:\\nM:4/4\\nL:1/8\\nQ:1/4=90\\nV: Vocal\\nV: Ins\\nK:C\\n% intro\\nV: Vocal\\n\\\"C\\\"z8|\\\"G\\\"z8|\\nV: Ins\\nc2e2g2e2|B2d2g2d2|\\n% verse\\nV: Vocal\\n\\\"C\\\"z2E2G2A2|\\\"F\\\"A2G2E4|\\\"Am\\\"z2E2G2A2|\\\"G\\\"B2A2G4|\\nV: Ins\\nZ4|\\n% chorus\\nV: Vocal\\n\\\"F\\\"c4A4|\\\"G\\\"B4G4|\\\"Am\\\"z2c2B2A2|\\\"G\\\"A2G4z2|\\nV: Ins\\nZ4|\\n% outro\\nV: Vocal\\n\\\"C\\\"z8|\\\"C\\\"z8|\\nV: Ins\\nc2G2E2C2|C8|\\n\",\n    \"model\": \"acemusic1.1-preview\",\n    \"lyrics\": \"[Verse]\\nThe river knows my name\\nIt carries every flame\\n[Chorus]\\nHold on, hold on\\nTill the night is gone\",\n    \"caption\": \"Gentle acoustic folk, warm male vocal, fingerpicked guitar, soft strings\"\n  },\n  \"capability\": \"song_generate\"\n};\nconst response = await fetch(\"https://api.acemusic.ai/v1/tasks\", {\n  method: \"POST\", headers, signal: AbortSignal.timeout(300000),\n  body: JSON.stringify(body)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "ABC score · bash",
+            "source": "IDEMPOTENCY_KEY=\"${ACE_IDEMPOTENCY_KEY:-$(uuidgen)}\"\nprintf 'Idempotency-Key: %s\\n' \"$IDEMPOTENCY_KEY\"\ncurl --fail-with-body --silent --show-error --max-time 300 -X POST \"https://api.acemusic.ai/v1/tasks\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -H \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  --data-binary @- <<'JSON'\n{\n  \"params\": {\n    \"abc\": \"X:1\\nT:\\nM:4/4\\nL:1/8\\nQ:1/4=90\\nV: Vocal\\nV: Ins\\nK:C\\n% intro\\nV: Vocal\\n\\\"C\\\"z8|\\\"G\\\"z8|\\nV: Ins\\nc2e2g2e2|B2d2g2d2|\\n% verse\\nV: Vocal\\n\\\"C\\\"z2E2G2A2|\\\"F\\\"A2G2E4|\\\"Am\\\"z2E2G2A2|\\\"G\\\"B2A2G4|\\nV: Ins\\nZ4|\\n% chorus\\nV: Vocal\\n\\\"F\\\"c4A4|\\\"G\\\"B4G4|\\\"Am\\\"z2c2B2A2|\\\"G\\\"A2G4z2|\\nV: Ins\\nZ4|\\n% outro\\nV: Vocal\\n\\\"C\\\"z8|\\\"C\\\"z8|\\nV: Ins\\nc2G2E2C2|C8|\\n\",\n    \"model\": \"acemusic1.1-preview\",\n    \"lyrics\": \"[Verse]\\nThe river knows my name\\nIt carries every flame\\n[Chorus]\\nHold on, hold on\\nTill the night is gone\",\n    \"caption\": \"Gentle acoustic folk, warm male vocal, fingerpicked guitar, soft strings\"\n  },\n  \"capability\": \"song_generate\"\n}\nJSON\n"
+          }
+        ]
+      }
+    },
+    "/v1/uploads": {
+      "get": {
+        "summary": "List active uploads",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadList"
+                },
+                "example": {
+                  "uploads": [
+                    {
+                      "filename": "bridge_idea.wav",
+                      "upload_id": "up_1dd905ba6a14f96c83c6155c2df00e65",
+                      "created_at": 1797397412,
+                      "expires_at": 1798002212
+                    },
+                    {
+                      "filename": "chorus_take2.wav",
+                      "upload_id": "up_1ceea47aa4c0a6e600684a79c8febfd0",
+                      "created_at": 1797397409,
+                      "expires_at": 1798002209
+                    }
+                  ],
+                  "next_cursor": "MTc5ODAwMjIwOTp1cF8xY2VlYTQ3YWE0YzBhNmU2MDA2ODRhNzljOGZlYmZkMA"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "A page of active uploads."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: `limit` isn't an integer from 1 to 100, or `cursor` isn't a `next_cursor` returned by this endpoint."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "Items per page (default 20)."
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "`next_cursor` from the previous page, unchanged."
+          }
+        ],
+        "description": "List unexpired, undeleted uploads in your account, newest first, at no charge. Use GET /v1/uploads/{upload_id} for the URL. Pass next_cursor unchanged as cursor until null, even after a short page. filename is the original file name without its path, or null if omitted.",
+        "operationId": "listUploads",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "# Python 3.10+. Install requests. Set ACE_API_KEY before running.\nimport json, os\nimport requests\nbase = os.environ.get('ACE_API_BASE_URL', 'https://api.acemusic.ai').rstrip('/')\nheaders = {'Authorization': f\"Bearer {os.environ['ACE_API_KEY']}\"}\ncursor = None\nseen = set()\nwhile True:\n    params = {'limit': 20}\n    if cursor is not None:\n        params['cursor'] = cursor\n    response = requests.get(f'{base}/v1/uploads', headers=headers, params=params, timeout=30)\n    response.raise_for_status()  # On 429, wait retry_after_sec and retry with a valid key.\n    page = response.json()\n    for upload in page['uploads']:\n        print(json.dumps(upload))  # Use GET /v1/uploads/{upload_id} to retrieve its URL.\n    cursor = page['next_cursor']\n    if cursor is None:\n        break\n    if not isinstance(cursor, str) or not cursor or cursor in seen:\n        raise RuntimeError('Invalid or repeated pagination cursor')\n    seen.add(cursor)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+. Set ACE_API_KEY before running.\nconst base = (process.env.ACE_API_BASE_URL || 'https://api.acemusic.ai').replace(/\\/$/, '');\nif (!process.env.ACE_API_KEY) throw new Error('Set ACE_API_KEY');\nconst seen = new Set();\nlet cursor = null;\nwhile (true) {\n  const url = new URL(`${base}/v1/uploads`);\n  url.searchParams.set('limit', '20');\n  if (cursor !== null) url.searchParams.set('cursor', cursor);\n  const response = await fetch(url, {\n    headers: {Authorization: `Bearer ${process.env.ACE_API_KEY}`},\n    signal: AbortSignal.timeout(30000),\n  });\n  if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\n  const page = await response.json();\n  for (const upload of page.uploads) console.log(JSON.stringify(upload));\n  cursor = page.next_cursor;\n  if (cursor === null) break;\n  if (typeof cursor !== 'string' || !cursor || seen.has(cursor)) throw new Error('Invalid or repeated pagination cursor');\n  seen.add(cursor);\n}\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "#!/usr/bin/env bash\n# Requires bash, curl and jq. Set ACE_API_KEY before running.\nset -euo pipefail\n: \"${ACE_API_KEY:?Set ACE_API_KEY}\"\nBASE=\"${ACE_API_BASE_URL:-https://api.acemusic.ai}\"\nBASE=\"${BASE%/}\"\nCURSOR=''\nSEEN=()\nwhile true; do\n  QUERY=(--data-urlencode 'limit=20')\n  if [[ -n \"$CURSOR\" ]]; then QUERY+=(--data-urlencode \"cursor=$CURSOR\"); fi\n  PAGE=$(curl --fail-with-body --silent --show-error --max-time 30 --get \\\n    \"$BASE/v1/uploads\" -H \"Authorization: Bearer $ACE_API_KEY\" \"${QUERY[@]}\")\n  jq -c '.uploads[]' <<< \"$PAGE\"\n  jq -e 'has(\"next_cursor\")' <<< \"$PAGE\" >/dev/null\n  if [[ $(jq -r '.next_cursor == null' <<< \"$PAGE\") == true ]]; then break; fi\n  CURSOR=$(jq -er '.next_cursor | select(type == \"string\" and length > 0)' <<< \"$PAGE\")\n  for OLD in \"${SEEN[@]+${SEEN[@]}}\"; do\n    if [[ \"$OLD\" == \"$CURSOR\" ]]; then echo 'Repeated pagination cursor' >&2; exit 1; fi\n  done\n  SEEN+=(\"$CURSOR\")\ndone\n"
+          }
+        ]
+      },
+      "post": {
+        "summary": "Upload an audio file",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Stored (and charged)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: not multipart/form-data, no `file` field, an empty file, an unrecognized format, or audio longer than 480 seconds. Not charged."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "insufficient_credit"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`insufficient_credit`: balance too low. Not charged."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`), or the feature isn't enabled (`code` = `model_not_enabled`; the AceMusic console is authoritative)."
+          },
+          "413": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "invalid_request"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`invalid_request`: the file is larger than 64 MB. Not charged. Edge rejection may be non-JSON; branch on HTTP status without requiring JSON or API headers."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many uploads in progress, too many per minute, or too many active uploads (delete ones you no longer need). Wait `retry_after_sec`. Also after more than 20 failed API key checks from the same source within a minute (for the rest of that minute); wait `retry_after_sec`. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_error` (retryable): storage error. Not charged; upload again."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "description": "multipart/form-data with the file in the field `file`. At most 64 MB and 480 seconds long (longer audio: cut it into pieces and upload each); mp3, wav, flac, ogg, m4a, aac (detected from the content, not the extension). The returned `url` is what score_transcribe and song_describe accept as `audio_url` (it is not a download link). Valid for 7 days and reusable in any number of submissions until then. Billed per file once stored (price as set in the AceMusic console). The console shows your concurrent upload limit. On 429 wait retry_after_sec before retrying. Uploads don't support `Idempotency-Key`. The size limit is for the file itself; exactly 64 MB is accepted. A far oversized request can receive a non-JSON 413 from the network edge.",
+        "operationId": "uploadAudio",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "import os, requests\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nwith open(\"song.mp3\", \"rb\") as f:\n    response = requests.post('https://api.acemusic.ai/v1/uploads', headers=headers, files={\"file\": f}, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nimport { readFile, writeFile } from \"node:fs/promises\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nconst form = new FormData();\nform.append(\"file\", new Blob([await readFile(\"song.mp3\")]), \"song.mp3\");\nconst response = await fetch(\"https://api.acemusic.ai/v1/uploads\", {\n  method: \"POST\", headers, signal: AbortSignal.timeout(300000),\n  body: form\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "curl --fail-with-body --silent --show-error --max-time 300 -X POST \"https://api.acemusic.ai/v1/uploads\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -F \"file=@song.mp3\"\n"
+          }
+        ]
+      }
+    },
+    "/v1/dl/{token}": {
+      "get": {
+        "summary": "Download generated audio or MIDI",
+        "security": [],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Rarely, the file is returned directly in the response body instead of a redirect."
+          },
+          "302": {
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "description": "Redirect to a temporary download address (valid for a few minutes)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "not_found"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`not_found`: the link was altered or truncated, or the file no longer exists."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "gone"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`gone`: the link expired (7 days). Expired links can't be recovered."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_error` (retryable): download error. Try again."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z2-7]{1,256}$"
+            },
+            "required": true,
+            "description": "Taken as is from the download link in the result."
+          }
+        ],
+        "description": "The download links in task results look like `https://api.acemusic.ai/v1/dl/{token}`. No API key needed (one sent anyway is ignored): the link itself is the credential, valid for 7 days (`result.expires_at`). Opening it redirects (`302`) to a temporary download address that's valid for a few minutes; follow the redirect. The temporary address supports `Range` requests (resumable downloads), and audio plays directly in a browser. Store the link from the result, not the temporary address, and use it exactly as given. Result download links support CORS: browser fetch can retrieve audio/MIDI without a relay or API key. Do not expose API keys in browser code.",
+        "operationId": "downloadResult",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "# Example for an MP3. Match the output extension to the actual file. No conversion is performed. Set ACE_DOWNLOAD_URL to the complete signed URL from the result, unchanged.\nimport os, requests\nfrom pathlib import Path\n\nheaders = {}\nresponse = requests.get(os.environ[\"ACE_DOWNLOAD_URL\"], headers=headers, timeout=300)\nresponse.raise_for_status()\nPath(\"output.mp3\").write_bytes(response.content)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Example for an MP3. Match the output extension to the actual file. No conversion is performed. Set ACE_DOWNLOAD_URL to the complete signed URL from the result, unchanged.\n// Node.js 20+; run as an .mjs file.\nimport { readFile, writeFile } from \"node:fs/promises\";\nconst headers = {};\nconst response = await fetch(process.env.ACE_DOWNLOAD_URL, {\n  method: \"GET\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nawait writeFile(\"output.mp3\", Buffer.from(await response.arrayBuffer()));\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "(\n# Example for an MP3. Match the output extension to the actual file. No conversion is performed. Set ACE_DOWNLOAD_URL to the complete signed URL from the result, unchanged.\nset -eu\nfile=$(mktemp)\ntrap 'rm -f \"$file\"' EXIT\ncurl --fail-with-body --silent --show-error --max-time 300 -X GET \"${ACE_DOWNLOAD_URL:?Set ACE_DOWNLOAD_URL}\" \\\n  -L -o \"$file\"\n\nmv \"$file\" output.mp3\n)\n"
+          }
+        ]
+      }
+    },
+    "/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "Get task status and result",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                },
+                "examples": {
+                  "streaming": {
+                    "value": {
+                      "error": null,
+                      "result": {
+                        "songs": [
+                          {
+                            "stream_url": "https://…"
+                          }
+                        ]
+                      },
+                      "status": "streaming",
+                      "task_id": "t_8f2c1a7e9b3d4c5f8a6e2b1d0c9f7e3a",
+                      "capability": "song_generate",
+                      "created_at": 1795080000
+                    }
+                  },
+                  "timedLyrics": {
+                    "value": {
+                      "error": null,
+                      "result": {
+                        "songs": [
+                          {
+                            "wav_url": null,
+                            "flac_url": null,
+                            "audio_url": "https://api.acemusic.ai/v1/dl/aghsygt6tm6uyx4knyvr2de7py5g…",
+                            "duration_sec": 30.04,
+                            "lyrics_timing": {
+                              "lines": [
+                                {
+                                  "text": "[Verse]",
+                                  "type": "tag"
+                                },
+                                {
+                                  "text": "The river knows my name",
+                                  "type": "lyrics",
+                                  "words": [
+                                    {
+                                      "text": "The",
+                                      "end_ms": 12280,
+                                      "start_ms": 12000
+                                    },
+                                    {
+                                      "text": "river",
+                                      "end_ms": 12760,
+                                      "start_ms": 12280
+                                    },
+                                    {
+                                      "text": "knows",
+                                      "end_ms": 13120,
+                                      "start_ms": 12760
+                                    },
+                                    {
+                                      "text": "my",
+                                      "end_ms": 13680,
+                                      "start_ms": 13120
+                                    },
+                                    {
+                                      "text": "name",
+                                      "end_ms": 14160,
+                                      "start_ms": 13680
+                                    }
+                                  ],
+                                  "end_ms": 14160,
+                                  "start_ms": 12000
+                                },
+                                {
+                                  "text": "It carries every flame",
+                                  "type": "lyrics",
+                                  "words": [
+                                    {
+                                      "text": "It",
+                                      "end_ms": 17760,
+                                      "start_ms": 17480
+                                    },
+                                    {
+                                      "text": "carries",
+                                      "end_ms": 18440,
+                                      "start_ms": 17760
+                                    },
+                                    {
+                                      "text": "every",
+                                      "end_ms": 18880,
+                                      "start_ms": 18440
+                                    },
+                                    {
+                                      "text": "flame",
+                                      "end_ms": 19440,
+                                      "start_ms": 18880
+                                    }
+                                  ],
+                                  "end_ms": 19440,
+                                  "start_ms": 17480
+                                }
+                              ],
+                              "duration_ms": 30039
+                            }
+                          }
+                        ],
+                        "warnings": [],
+                        "expires_at": 1795684900
+                      },
+                      "status": "succeeded",
+                      "task_id": "t_8f2c1a7e9b3d4c5f8a6e2b1d0c9f7e3a",
+                      "capability": "song_generate",
+                      "created_at": 1795080000
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "The task."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "not_found"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`not_found`: no such task, not yours, or it ended more than 7 days ago."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_error` (retryable): the status couldn't be fetched just now. Query again in a few seconds; the task is unaffected."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_timeout`: timed out fetching the status. Query again later."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "task_id",
+            "schema": {
+              "type": "string",
+              "pattern": "^t_[0-9a-f]{32}$"
+            },
+            "required": true,
+            "description": "`t_` followed by 32 lowercase hexadecimal characters. Anything else: `404`."
+          }
+        ],
+        "description": "Query a task from your account for free every five seconds until succeeded or failed. With stream=true, streaming may occur before success. Play result.songs[0].stream_url while polling. On success use audio_url instead. Failed tasks include an error. Tasks expire seven days after completion (404).",
+        "operationId": "getTask",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "import os, requests\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nresponse = requests.get('https://api.acemusic.ai/v1/tasks/<TASK_ID>', headers=headers, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nconst response = await fetch(\"https://api.acemusic.ai/v1/tasks/<TASK_ID>\", {\n  method: \"GET\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "curl --fail-with-body --silent --show-error --max-time 300 -X GET \"https://api.acemusic.ai/v1/tasks/<TASK_ID>\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\"\n"
+          }
+        ]
+      }
+    },
+    "/v1/uploads/{upload_id}": {
+      "get": {
+        "summary": "Get upload metadata",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Upload metadata (same fields as the upload response)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "not_found"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`not_found`: no such upload, or not yours."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "gone"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`gone`: the upload expired (7 days) or was deleted."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "schema": {
+              "type": "string",
+              "pattern": "^up_[0-9a-f]{32}$"
+            },
+            "required": true,
+            "description": "`up_` followed by 32 lowercase hexadecimal characters. Anything else: `404`."
+          }
+        ],
+        "description": "Your own uploads only. Free.",
+        "operationId": "getUpload",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "import os, requests\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nresponse = requests.get('https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>', headers=headers, timeout=300)\nresponse.raise_for_status()\nprint(response.json())\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nconst response = await fetch(\"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>\", {\n  method: \"GET\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(await response.json());\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "curl --fail-with-body --silent --show-error --max-time 300 -X GET \"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\"\n"
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete an upload",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedUpload"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Deleted."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "not_found"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`not_found`: no such upload, or not yours."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "schema": {
+              "type": "string",
+              "pattern": "^up_[0-9a-f]{32}$"
+            },
+            "required": true,
+            "description": "`up_` followed by 32 lowercase hexadecimal characters. Anything else: `404`."
+          }
+        ],
+        "description": "Unusable immediately (as input and for download). Deleting it again also returns `200`. Free.",
+        "operationId": "deleteUpload",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "import os, requests\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nresponse = requests.delete('https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>', headers=headers, timeout=300)\nresponse.raise_for_status()\nprint(response.status_code)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Node.js 20+; run as an .mjs file.\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nconst response = await fetch(\"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>\", {\n  method: \"DELETE\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nconsole.log(response.status);\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "curl --fail-with-body --silent --show-error --max-time 300 -X DELETE \"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\"\n"
+          }
+        ]
+      }
+    },
+    "/v1/uploads/{upload_id}/content": {
+      "get": {
+        "summary": "Download an uploaded file",
+        "responses": {
+          "302": {
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "description": "Redirect to a temporary download address (valid for a few minutes)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "unauthorized"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`unauthorized`: API key missing, malformed or nonexistent."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "forbidden"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`forbidden`: the key was disabled (`code` = `key_disabled`) or revoked (`code` = `key_revoked`)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "not_found"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`not_found`: no such upload, or not yours."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "gone"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`gone`: the upload expired (7 days) or was deleted."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "enum": [
+                                "rate_limited"
+                              ]
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`rate_limited`: too many failed API key checks from the same source (over 20 within a minute). Wait `retry_after_sec`, then retry with a valid key. Authentication protection leaves a valid key that was just used working."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Internal error (`internal_error`, retryable). Retry a bit later."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "`upstream_error` (retryable): storage error. Try again."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "required": false,
+                "description": "Seconds to wait before retrying; same value as `error.retry_after_sec`, present when that is."
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                },
+                "required": true,
+                "description": "This request's ID; include it when you contact us."
+              }
+            },
+            "description": "Temporarily unavailable (`capability_disabled`, `retryable` true). Nothing was done and nothing is charged; retry later (wait `retry_after_sec` if present)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "upload_id",
+            "schema": {
+              "type": "string",
+              "pattern": "^up_[0-9a-f]{32}$"
+            },
+            "required": true,
+            "description": "`up_` followed by 32 lowercase hexadecimal characters. Anything else: `404`."
+          }
+        ],
+        "description": "API key required (your own uploads only). Redirects (`302`) to a temporary download address that's valid for a few minutes; follow the redirect. The temporary address supports `Range` requests (resumable downloads). Free.",
+        "operationId": "downloadUpload",
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "python",
+            "source": "# Example for an MP3. Match the output extension to the actual file. No conversion is performed.\nimport os, requests\nfrom pathlib import Path\n\nheaders = {\"Authorization\": f\"Bearer {os.environ['ACE_API_KEY']}\"}\nresponse = requests.get('https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>/content', headers=headers, timeout=300)\nresponse.raise_for_status()\nPath(\"output.mp3\").write_bytes(response.content)\n"
+          },
+          {
+            "lang": "javascript",
+            "label": "javascript",
+            "source": "// Example for an MP3. Match the output extension to the actual file. No conversion is performed.\n// Node.js 20+; run as an .mjs file.\nimport { readFile, writeFile } from \"node:fs/promises\";\nconst headers = { Authorization: `Bearer ${process.env.ACE_API_KEY}` };\nconst response = await fetch(\"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>/content\", {\n  method: \"GET\", headers, signal: AbortSignal.timeout(300000)\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);\nawait writeFile(\"output.mp3\", Buffer.from(await response.arrayBuffer()));\n"
+          },
+          {
+            "lang": "bash",
+            "label": "bash",
+            "source": "(\n# Example for an MP3. Match the output extension to the actual file. No conversion is performed.\nset -eu\nfile=$(mktemp)\ntrap 'rm -f \"$file\"' EXIT\ncurl --fail-with-body --silent --show-error --max-time 300 -X GET \"https://api.acemusic.ai/v1/uploads/<UPLOAD_ID>/content\" \\\n  -H \"Authorization: Bearer $ACE_API_KEY\" \\\n  -L -o \"$file\"\n\nmv \"$file\" output.mp3\n)\n"
+          }
+        ]
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://api.acemusic.ai"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Song": {
+        "type": "object",
+        "required": [
+          "audio_url",
+          "wav_url",
+          "flac_url",
+          "duration_sec"
+        ],
+        "properties": {
+          "wav_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "wav download link; null if not requested in `formats` or couldn't be produced this time (the latter is noted in `warnings`)."
+          },
+          "flac_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "flac download link; null as for `wav_url`."
+          },
+          "audio_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "mp3 download link (valid for 7 days, no API key needed). In the rare case the mp3 couldn't be produced, this is a wav instead (noted in `warnings`)."
+          },
+          "duration_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Actual length in seconds."
+          },
+          "lyrics_timing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LyricsTiming"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only returned when with_timestamps is true. If alignment fails, this is null with a warning. The song is still delivered and charged."
+          }
+        }
+      },
+      "Task": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "capability",
+          "status",
+          "created_at",
+          "result",
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Error"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only on failed. If `retryable` is true, submit again (a new task; use a new Idempotency-Key)."
+          },
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SongResult"
+              },
+              {
+                "$ref": "#/components/schemas/TranscriptionResult"
+              },
+              {
+                "$ref": "#/components/schemas/LyricsResult"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/StreamingResult"
+              }
+            ],
+            "description": "A stream during streaming, the final result on success, otherwise null."
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "streaming",
+              "succeeded",
+              "failed"
+            ],
+            "type": "string",
+            "description": "Only song_generate with stream=true can enter streaming. Keep polling until succeeded or failed."
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^t_[0-9a-f]{32}$"
+          },
+          "capability": {
+            "enum": [
+              "song_generate",
+              "score_transcribe",
+              "song_describe"
+            ],
+            "type": "string"
+          },
+          "created_at": {
+            "type": "integer",
+            "description": "Submission time, Unix seconds."
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "type",
+          "message",
+          "retryable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Optional finer-grained reason. Known values: `key_disabled` (403, the key was disabled in the console), `key_revoked` (403, the key was revoked or deleted), `model_not_enabled` (403, the feature isn't enabled; the AceMusic console is authoritative). Treat any other value like an absent code."
+          },
+          "type": {
+            "enum": [
+              "invalid_request",
+              "unauthorized",
+              "insufficient_credit",
+              "forbidden",
+              "not_found",
+              "conflict",
+              "gone",
+              "rate_limited",
+              "upstream_error",
+              "upstream_timeout",
+              "capability_disabled",
+              "internal_error"
+            ],
+            "type": "string",
+            "description": "Machine-readable error category."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message in English. Don't branch on it."
+          },
+          "retryable": {
+            "type": "boolean",
+            "description": "Whether retrying can succeed. Decide retries by this alone."
+          },
+          "retry_after_sec": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Suggested wait before retrying, in seconds."
+          }
+        }
+      },
+      "Upload": {
+        "type": "object",
+        "required": [
+          "upload_id",
+          "url",
+          "duration_sec",
+          "format",
+          "expires_at"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Pass this as `audio_url`. Not a download link (download with /content)."
+          },
+          "format": {
+            "enum": [
+              "mp3",
+              "wav",
+              "flac",
+              "ogg",
+              "m4a",
+              "aac"
+            ],
+            "type": "string",
+            "description": "Detected from the file content."
+          },
+          "upload_id": {
+            "type": "string",
+            "pattern": "^up_[0-9a-f]{32}$"
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix seconds; unusable afterwards."
+          },
+          "duration_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Audio length; null in the rare case it can't be measured."
+          }
+        }
+      },
+      "TaskList": {
+        "type": "object",
+        "required": [
+          "tasks",
+          "next_cursor"
+        ],
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "task_id",
+                "capability",
+                "status",
+                "created_at"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "streaming",
+                    "succeeded",
+                    "failed"
+                  ],
+                  "type": "string",
+                  "description": "Only song_generate with stream=true can enter streaming. Keep polling until succeeded or failed."
+                },
+                "task_id": {
+                  "type": "string",
+                  "pattern": "^t_[0-9a-f]{32}$"
+                },
+                "capability": {
+                  "enum": [
+                    "song_generate",
+                    "score_transcribe",
+                    "song_describe"
+                  ],
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "integer",
+                  "description": "Submission time, Unix seconds."
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pass as `cursor` for the next (older) page; null at the end."
+          }
+        }
+      },
+      "SongParams": {
+        "type": "object",
+        "required": [
+          "model",
+          "caption"
+        ],
+        "properties": {
+          "abc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "X:1\nT:\nM:4/4\nL:1/8\nQ:1/4=90\nV: Vocal\nV: Ins\nK:C\n% intro\nV: Vocal\n\"C\"z8|\"G\"z8|\nV: Ins\nc2e2g2e2|B2d2g2d2|\n% verse\nV: Vocal\n\"C\"z2E2G2A2|\"F\"A2G2E4|\"Am\"z2E2G2A2|\"G\"B2A2G4|\nV: Ins\nZ4|\n% chorus\nV: Vocal\n\"F\"c4A4|\"G\"B4G4|\"Am\"z2c2B2A2|\"G\"A2G4z2|\nV: Ins\nZ4|\n% outro\nV: Vocal\n\"C\"z8|\"C\"z8|\nV: Ins\nc2G2E2C2|C8|\n",
+            "maxLength": 204800,
+            "description": "ABC score used as a reference, not copied note for note; melody, chords and rhythm may change. Score, at most 200 KB in UTF-8; acemusic1.1-preview only (with acemusic1.0: `400`). Header X: T: M: L: Q:, the two voice declarations V: Vocal and V: Ins, then K:, one per line; the body in sections opened by `% name` lines, V: Vocal and V: Ins blocks alternating with the same number of bars; every bar fills its time signature exactly; every line ends with `|`. Send the whole song's lyrics. A header without M: or L:, a whole-bar rest Z<n> with n over 1000 (4000 summed over the score), or a voice over 2000 bars (Z counted as the bars it stands for) is rejected at submission (`400`); any other problem in the score fails the task (`invalid_request`, not charged) and `error.message` names the line of the score."
+          },
+          "model": {
+            "enum": [
+              "acemusic1.0",
+              "acemusic1.1-preview"
+            ],
+            "type": "string",
+            "description": "Model ID."
+          },
+          "lyrics": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5000,
+            "description": "Lyrics, up to 5,000 characters (counted after trimming), with section tags such as [Verse] [Chorus], one line per sung line. Omitted, null or blank = instrumental."
+          },
+          "stream": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": false,
+            "description": "Allow playback during generation. If status is streaming, play result.songs[0].stream_url and keep polling until succeeded or failed. Both models support this at no extra cost. Omitted or null means false. Other types return 400."
+          },
+          "caption": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2000,
+            "minLength": 1,
+            "description": "Style description, up to 2,000 characters (counted after trimming leading/trailing whitespace; must not be blank). English works best: genre, mood, lead instruments, the vocal's gender and delivery."
+          },
+          "formats": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "enum": [
+                "mp3",
+                "wav",
+                "flac"
+              ],
+              "type": "string"
+            },
+            "default": [
+              "mp3"
+            ],
+            "maxItems": 8,
+            "minItems": 1,
+            "description": "Which formats to produce. mp3 (192 kbps) is always produced, whether listed or not; add wav and/or flac for lossless copies. Omitted: mp3 only."
+          },
+          "duration_sec": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "maximum": 360,
+            "minimum": 30,
+            "description": "Target length in seconds, 30–360. Omitted: the model decides from the lyrics, up to 360 seconds (a longer song is cut with a 3-second fade-out, noted in `warnings`). Set it for long lyrics. Decimals are rounded to whole seconds. When set, the song may run a few seconds longer; the actual length is `songs[].duration_sec`. With ABC input, omitted duration can differ substantially from the score; set it to the score length for a similar target duration."
+          },
+          "instrumental": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": false,
+            "description": "true = instrumental (lyrics, if any, are not sung). Without lyrics the song is always instrumental, even with false."
+          },
+          "with_timestamps": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": false,
+            "description": "Return lyrics_timing after success. Requires sung lyrics. For Cantonese include Cantonese in caption. Both models support this at no extra cost. Omitted or null means false. Other types return 400."
+          }
+        },
+        "description": "Unknown parameters are rejected with `400` (there is no num_songs: each request makes exactly 1 song).",
+        "additionalProperties": false
+      },
+      "SongResult": {
+        "type": "object",
+        "required": [
+          "songs",
+          "warnings"
+        ],
+        "properties": {
+          "songs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Song"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "description": "Always exactly 1 song (kept as an array)."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Non-fatal notes; may be empty."
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix seconds when the download links expire (about 7 days after the task ended)."
+          }
+        }
+      },
+      "SubmitTask": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SongRequest"
+          },
+          {
+            "$ref": "#/components/schemas/TranscriptionRequest"
+          },
+          {
+            "$ref": "#/components/schemas/LyricsRequest"
+          }
+        ],
+        "discriminator": {
+          "mapping": {
+            "song_describe": "#/components/schemas/LyricsRequest",
+            "song_generate": "#/components/schemas/SongRequest",
+            "score_transcribe": "#/components/schemas/TranscriptionRequest"
+          },
+          "propertyName": "capability"
+        }
+      },
+      "UploadList": {
+        "type": "object",
+        "required": [
+          "uploads",
+          "next_cursor"
+        ],
+        "properties": {
+          "uploads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "upload_id",
+                "filename",
+                "created_at",
+                "expires_at"
+              ],
+              "properties": {
+                "filename": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "upload_id": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "integer",
+                  "description": "Unix seconds"
+                },
+                "expires_at": {
+                  "type": "integer",
+                  "description": "Unix seconds"
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SongRequest": {
+        "type": "object",
+        "title": "song_generate",
+        "example": {
+          "params": {
+            "model": "acemusic1.0",
+            "lyrics": "[Verse]\nA new day begins",
+            "caption": "Warm acoustic pop with gentle vocals",
+            "duration_sec": 60
+          },
+          "capability": "song_generate"
+        },
+        "required": [
+          "capability",
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "$ref": "#/components/schemas/SongParams"
+          },
+          "capability": {
+            "enum": [
+              "song_generate"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LyricsResult": {
+        "type": "object",
+        "required": [
+          "caption",
+          "lyrics"
+        ],
+        "properties": {
+          "lyrics": {
+            "type": "string",
+            "description": "Full lyrics with section markers and sound descriptions kept, without timings. An instrumental may contain only section markers."
+          },
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "English style description; null in the rare case none could be written."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Present only when the lyrics were cut short (the model hit its output limit): one note saying the rest is missing. The task still succeeds and is billed; for the full lyrics, cut the audio into shorter pieces and submit each. Absent otherwise."
+          }
+        },
+        "description": "Song description produces no files, so there are no download links and no `expires_at`."
+      },
+      "LyricsTiming": {
+        "type": "object",
+        "required": [
+          "duration_ms",
+          "lines"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LyricTimingLine"
+            }
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": "Song duration and offsets in milliseconds from the start of the song. Lines follow the submitted lyrics. The words array contains characters, or words for English."
+      },
+      "DeletedUpload": {
+        "type": "object",
+        "required": [
+          "upload_id"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "pattern": "^up_[0-9a-f]{32}$"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/Error"
+          }
+        }
+      },
+      "LyricsRequest": {
+        "type": "object",
+        "title": "song_describe",
+        "example": {
+          "params": {
+            "audio_url": "https://api.acemusic.ai/v1/uploads/REPLACE_WITH_YOUR_UPLOAD_ID"
+          },
+          "capability": "song_describe"
+        },
+        "required": [
+          "capability",
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "type": "object",
+            "required": [
+              "audio_url"
+            ],
+            "properties": {
+              "audio_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\u0000-\\u0020\\u007f]+$",
+                "maxLength": 4096,
+                "description": "Only two kinds are accepted: the `url` returned by `POST /v1/uploads` (your own upload), or a download link from one of your own task results (a generated song, for example — usable until the link expires). Anything else: `400`; upload local or third-party audio first. Formats: mp3, wav, flac, m4a, aac, ogg. At most 480 seconds (longer audio: `400` at upload or submission). No spaces or control characters (write a space as %20)."
+              }
+            },
+            "additionalProperties": false
+          },
+          "capability": {
+            "enum": [
+              "song_describe"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SubmittedTask": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "queued"
+            ],
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^t_[0-9a-f]{32}$",
+            "description": "Task ID."
+          }
+        }
+      },
+      "LyricTimingLine": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "tag"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "text",
+              "start_ms",
+              "end_ms",
+              "words"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "lyrics"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LyricTimingWord"
+                }
+              },
+              "end_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "start_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        ],
+        "description": "Section tags have no times. An unmatched line has null times and an empty words array. Unmatched words or characters have null times."
+      },
+      "LyricTimingWord": {
+        "type": "object",
+        "required": [
+          "text",
+          "start_ms",
+          "end_ms"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "end_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "start_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      },
+      "StreamingResult": {
+        "type": "object",
+        "required": [
+          "songs"
+        ],
+        "properties": {
+          "songs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stream_url"
+              ],
+              "properties": {
+                "stream_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "MP3 stream. No key needed. Keep private. Expires two minutes after generation ends (410)."
+                }
+              }
+            },
+            "maxItems": 1,
+            "minItems": 1
+          }
+        }
+      },
+      "TranscriptionResult": {
+        "type": "object",
+        "required": [
+          "bpm",
+          "beats",
+          "downbeats",
+          "chords",
+          "keys",
+          "structures",
+          "abc",
+          "abc_melody",
+          "melody_mid_url",
+          "full_mid_url",
+          "warnings"
+        ],
+        "properties": {
+          "abc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ABC score with chords; null when it couldn't be produced."
+          },
+          "bpm": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Integer BPM; 0 when fewer than 2 beats were found."
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "key"
+              ],
+              "properties": {
+                "end": {
+                  "type": "number"
+                },
+                "key": {
+                  "type": "string",
+                  "description": "Such as C#:minor, D:major."
+                },
+                "start": {
+                  "type": "number",
+                  "description": "Seconds."
+                }
+              }
+            }
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Time of every beat (seconds, ascending)."
+          },
+          "chords": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "chord"
+              ],
+              "properties": {
+                "end": {
+                  "type": "number"
+                },
+                "chord": {
+                  "type": "string",
+                  "description": "Colon notation such as E:maj7, B:min7."
+                },
+                "start": {
+                  "type": "number",
+                  "description": "Seconds."
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "downbeats": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "First beat of each bar (a subset of `beats`)."
+          },
+          "abc_melody": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ABC melody score; null when it couldn't be produced."
+          },
+          "expires_at": {
+            "type": "integer",
+            "description": "Unix seconds when the MIDI links expire; absent when neither MIDI file was produced."
+          },
+          "structures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "structure"
+              ],
+              "properties": {
+                "end": {
+                  "type": "number"
+                },
+                "start": {
+                  "type": "number",
+                  "description": "Seconds."
+                },
+                "structure": {
+                  "type": "string",
+                  "description": "intro, verse, chorus, bridge, outro, etc."
+                }
+              }
+            }
+          },
+          "full_mid_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "Full MIDI (melody + chords + metronome) download link."
+          },
+          "melody_mid_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "Melody MIDI download link (7 days, no API key needed)."
+          }
+        }
+      },
+      "TranscriptionRequest": {
+        "type": "object",
+        "title": "score_transcribe",
+        "example": {
+          "params": {
+            "audio_url": "https://api.acemusic.ai/v1/uploads/REPLACE_WITH_YOUR_UPLOAD_ID"
+          },
+          "capability": "score_transcribe"
+        },
+        "required": [
+          "capability",
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "type": "object",
+            "required": [
+              "audio_url"
+            ],
+            "properties": {
+              "audio_url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^\\u0000-\\u0020\\u007f]+$",
+                "maxLength": 4096,
+                "description": "Only two kinds are accepted: the `url` returned by `POST /v1/uploads` (your own upload), or a download link from one of your own task results (a generated song, for example — usable until the link expires). Anything else: `400`; upload local or third-party audio first. Formats: mp3, wav, flac, m4a, ogg. (aac is not supported.) At most 480 seconds (the upload limit). No spaces or control characters (write a space as %20)."
+              }
+            },
+            "additionalProperties": false
+          },
+          "capability": {
+            "enum": [
+              "score_transcribe"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer <YOUR_API_KEY> (API keys are created in the AceMusic console)."
+      }
+    }
+  }
+}

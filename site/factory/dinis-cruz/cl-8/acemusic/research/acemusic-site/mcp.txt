@@ -1,0 +1,370 @@
+ACE Music MCP — Make Music with Claude, ChatGPT and Other AI Agents
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+ACE Music
+MCP
+Make music in
+Claude, ChatGPT and other AI apps with ACE Music MCP
+Claude
+ChatGPT
+Grok
+Gemini
+Cursor
+Claude
+Connect ACE Music to Claude, ChatGPT, Gemini or Grok, or to a coding agent like Claude Code, Codex or Cursor. Describe a song in chat: your agent writes the lyrics and style, ACE Music makes the song, and it lands in your Library.
+Connect Now
+How can I help you today?
+ACE Music MCP Connected
+Chat
+Cowork
+Opus 5.5
+Medium
+WORKS WITH
+Your agent, your app.
+Add ACE Music once, then ask for music wherever you already work: in a chat app or in a coding agent. Pick yours and follow the steps.
+Claude
+Claude Code
+ChatGPT
+Codex
+Grok
+Cursor
+Gemini
+Other
+Add ACE Music to
+Claude
+Step 1
+On Claude web or Claude desktop app, open
+Customize
+in the sidebar, then
+Connectors
+.
+Click
+Add
+, then
+Add custom connector
+.
+Step 2
+Paste the
+name
+and
+URL
+, click Continue, then Add and Connect to sign in.
+Name
+ACE Music
+URL
+https://acemusic.ai/mcp
+Step 3
+In a new chat, click
++
+, then
+Connectors
+, and turn on
+ACE Music
+. Then describe the music you want, or start with this prompt:
+Use ACE Music to make me a song: an upbeat pop song about a summer road trip with friends.
+Copy prompt
+Add ACE Music to
+Claude Code
+Step 1
+Open the Claude desktop app and switch to
+Claude Code
+.
+Step 2
+Paste the
+prompt
+and let Claude set up everything for you.
+Connect the ACE Music MCP server so you can make songs for me. Name: ace-music. URL: https://acemusic.ai/mcp (Streamable HTTP, signs in with OAuth). Add it with: claude mcp add --transport http --scope user ace-music https://acemusic.ai/mcp When it's added, tell me exactly what I need to do to sign in. Once connected, read its skills (get_skill) before making a song.
+Copy prompt
+Step 3
+Describe the music you want, let Claude generate it for you.
+Add ACE Music to
+ChatGPT
+Step 1
+On ChatGPT, open
+Plugins
+in the sidebar.
+Click
+Add
+, then
+Add custom MCP server
+.
+Step 2
+Paste the
+name
+and
+URL
+, keep OAuth, tick I understand, then click
+Create as a plugin
+and sign in.
+Name
+ACE Music
+URL
+https://acemusic.ai/mcp
+Step 3
+In a new chat, type
+@ACE Music
+to pick it. Then describe the music you want, or start with this prompt:
+@ACE Music Make me a song: an upbeat pop song about a summer road trip with friends.
+Copy prompt
+Add ACE Music to
+Codex
+Step 1
+Open
+Codex
+.
+Step 2
+Paste the
+prompt
+and let Codex set up everything for you.
+Connect the ACE Music MCP server so you can make songs for me. Name: ace-music. URL: https://acemusic.ai/mcp (Streamable HTTP, signs in with OAuth). Add it with: codex mcp add ace-music --url https://acemusic.ai/mcp — then run: codex mcp login ace-music so I can sign in in the browser. When it's added, tell me exactly what I need to do to sign in. Once connected, read its skills (get_skill) before making a song.
+Copy prompt
+Step 3
+Describe the music you want, let Codex generate it for you.
+Add ACE Music to
+Grok
+Step 1
+On Grok, open
+Connectors
+.
+Click
+New Connector
+, then
+Custom
+.
+Step 2
+Paste the
+URL
+, then sign in when Grok asks.
+URL
+https://acemusic.ai/mcp
+Step 3
+In a new chat, make sure
+ACE Music
+is on. Then describe the music you want, or start with this prompt:
+Use ACE Music to make me a song: an upbeat pop song about a summer road trip with friends.
+Copy prompt
+Add ACE Music to
+Cursor
+Step 1
+Open
+Cursor
+and start an
+Agent
+chat.
+Step 2
+Paste the
+prompt
+and let Cursor set up everything for you.
+Connect the ACE Music MCP server so you can make songs for me. Name: ace-music. URL: https://acemusic.ai/mcp (Streamable HTTP, signs in with OAuth). Add it to ~/.cursor/mcp.json under "mcpServers" as "ace-music": { "url": "https://acemusic.ai/mcp" }, keeping any servers already there. When it's added, tell me exactly what I need to do to sign in. Once connected, read its skills (get_skill) before making a song.
+Copy prompt
+Step 3
+Describe the music you want, let Cursor generate it for you.
+Add ACE Music to
+Gemini
+Step 1
+On Gemini web, open
+Customize
+in the sidebar, then
+Connectors
+.
+Click
++
+, then
+Add custom MCP server
+.
+Step 2
+Paste the
+URL
+, click
+Create
+, then connect and sign in.
+URL
+https://acemusic.ai/mcp
+Step 3
+In a new chat, make sure
+ACE Music
+is on. Then describe the music you want, or start with this prompt:
+Use ACE Music to make me a song: an upbeat pop song about a summer road trip with friends.
+Copy prompt
+Add ACE Music to
+AI Agent
+Step 1
+In your app, add a
+remote MCP server
+(Streamable HTTP).
+Step 2
+Paste the
+name
+and
+URL
+, then sign in when your app asks.
+Name
+ACE Music
+URL
+https://acemusic.ai/mcp
+Step 3
+In a new chat, make sure
+ACE Music
+is on. Then describe the music you want, or start with this prompt:
+Use ACE Music to make me a song: an upbeat pop song about a summer road trip with friends.
+Copy prompt
+WHAT IT CAN DO
+Everything you do on ACE Music, from chat.
+Make songs
+Describe a song or bring your own lyrics. Your agent writes the style and structure, and ACE Music makes the song, with vocals or as an instrumental.
+Start from your audio
+Send a demo, a recording or a hummed idea. ACE Music transcribes its melody and lyrics, so your agent can cover it, mash it up or build a new song on it.
+Write a melody on
+Give the opening of a melody. ACE Music’s music model continues it, ready for your agent to use in a new song.
+Find your songs
+Your agent can list your songs and uploads, see which are still being made, and link you to each one’s page.
+Download the files
+Get MP3, WAV or MIDI as a link your agent hands you. Downloads need a paid plan.
+Purchase plans
+Upgrade without leaving the conversation. Ask your agent for a plan, or run out of credits, and it shows an upgrade card that takes you to checkout.
+ACE Music MCP FAQ
+What is MCP?
+The Model Context Protocol is an open standard that lets AI apps use tools from other services. ACE Music’s MCP server gives your agent tools to make, find and download songs on your ACE Music account.
+Which apps can I use?
+Chat apps: Claude, ChatGPT, Gemini and Grok. Coding agents: Claude Code, Codex and Cursor. And any other app that can add a remote MCP server over Streamable HTTP with OAuth sign-in.
+Does it cost anything?
+Connecting is free. Songs made through your agent use credits from your ACE Music plan, as they do on the Create page. Downloading files needs a paid plan.
+Do I need an ACE Music account?
+Yes. The first time your app connects, it opens ACE Music so you can sign in or create a free account.
+Is my account safe?
+You sign in on ACE Music’s own page and approve each app yourself. Your agent gets access to your songs, never to your password.
+Where do my songs go?
+To your Library on ACE Music, next to the songs you make on the Create page. Play and share them from there.
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Français
+Deutsch
+हिन्दी
+Bahasa Indonesia
+한국어
+Português (Brasil)
+Português (Portugal)
+Русский
+Türkçe
+Tiếng Việt
+ไทย
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

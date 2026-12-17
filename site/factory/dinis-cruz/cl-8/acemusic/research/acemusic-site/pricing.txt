@@ -1,0 +1,234 @@
+ACE Music Pricing — Free, Creator and Artist Plans
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+ACE MUSIC PRICING
+Choose a plan
+for your music.
+Start with daily free credits. Choose a paid plan for more credits and downloads.
+Monthly
+Yearly
+Save up to 43%
+Free
+$0
+USD
+/mo
+Start creating
+4 songs per day
+Upload up to 10 min of audio
+Shared creation queue
+No downloads
+*
+No stem splitter
+No commercial use rights
+*
+*
+ACE-Step v1.5 has no limits: unlimited generations and MP3 downloads, commercial use included
+Creator
+$7.90
+USD
+/mo
+Saves $24 by billing yearly
+Subscribe Now
+1,000 credits/mo
+(up to 500 songs)
+Upload up to 30 min of audio
+Unlimited downloads
+Priority queue
+Stem splitter
+Commercial use rights
+No access to ACE Studio
+Artist
+$16.58
+USD
+/mo
+Saves $149 by billing yearly
+Subscribe Now
+2,500 credits/mo
+(up to 1,250 songs)
+Upload up to 60 min of audio
+Everything on Creator plan
+Access to ACE Studio
+AI-native DAW interface
+Unlimited AI vocals & AI instruments
+Complete generative kits
+VST3/AU plugin support
+Voice cloning
+Advanced music video creator
+Go Create Limitlessly
+#1 Music Model
+ACE Music v1
+AI Music Generator
+Describe the genre, mood and subject to generate a complete song from text.
+Try AI Music Generator
+Lyrics to Song
+Enter your lyrics and choose a musical style to generate a song.
+Try Lyrics to Song
+Image to Song
+Upload an image and make a song about the story behind it.
+Try Image to Song
+AI Cover
+Use a reference song to generate a new version in a different musical style.
+Try AI Cover
+Mashup Maker
+Use two song references as inputs to generate a new song.
+Try Mashup Maker
+Stem Separation
+Split a song into clean stems and edit them in ACE Studio or the DAW you already use.
+Try Stem Separation
+QUESTIONS
+Plans and billing FAQ.
+Can I start for free?
+The Free plan includes 4 songs per day and a shared creation queue. ACE-Step MP3 downloads are free; downloads from other models require a paid plan.
+How does yearly billing work?
+The yearly view shows the equivalent monthly price. The full annual amount is billed for the year. Switching the price display here does not change your subscription.
+How many credits does a song cost?
+ACE Music v1 makes two songs per generation for 4 credits, 2 credits a song. ACE-Step v1.5 generates for free; reading the score of an ACE-Step song costs 1 credit the first time, and the score stays with the song.
+Is there a limit on uploads?
+Each account can keep a total amount of uploaded audio: 10 minutes on Free, 30 minutes on Creator and 60 minutes on Artist and Artist Pro.
+When do credits refill?
+Free credits refill daily. Creator and Artist credits refill monthly, including when the subscription is billed yearly.
+What is included with ACE Studio?
+Artist includes access to ACE Studio alongside ACE Music. The features listed in the Artist card describe the separate Studio application.
+Where do I manage my subscription?
+Sign in and open Subscription from your account menu. You can review the available plans and manage your existing subscription there.
+START WITH AN IDEA
+Try making your first song.
+You act like a zombie
+Just tell me what you seek
+How crazy
+How crazy
+That’s not
+Start creating
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Français
+Deutsch
+हिन्दी
+Bahasa Indonesia
+한국어
+Português (Brasil)
+Português (Portugal)
+Русский
+Türkçe
+Tiếng Việt
+ไทย
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

@@ -1,0 +1,92 @@
+# ACE Music
+
+> ACE Music is an online music creation platform. Create songs from ideas, lyrics, melodies, and reference media, then explore tools for covers, mashups, sheet music, MIDI export, and stem separation.
+
+ACE Music is the product name. ACE Music v1 and ACE Music v1.1 Preview are music models available within the product. Model capabilities and access depend on the selected model and plan.
+
+Use the pricing page and Help Center for current feature availability and credit rules. Use the Terms of Service for commercial-use and licensing conditions. Do not assume that every model or plan includes the same rights or features.
+
+The links below point to public English pages. Some pages also have localized versions. Account-specific creation and billing pages require login.
+
+## Product and models
+
+- [ACE Music](<https://acemusic.ai/>): Overview of the music creation platform.
+- [ACE Music v1](<https://acemusic.ai/acemusic-v1/>): Model overview and supported creative workflows.
+- [ACE Music v1.1 Preview](<https://acemusic.ai/acemusic-v1-1-preview/>): Score-guided music generation using ABC notation.
+- [ACE Music v1 Flash](<https://acemusic.ai/acemusic-v1-flash/>): Open-source music generation model, online demo, performance benchmarks, and GitHub and Hugging Face resources.
+- [ACE-Step](<https://acemusic.ai/ace-step/>): Online use and open-source model resources.
+
+## Creative workflows
+
+- [Music generation](<https://acemusic.ai/ai-music-generator/>): Create songs from musical ideas.
+- [Lyrics to song](<https://acemusic.ai/lyrics-to-song/>): Turn written lyrics into songs.
+- [Play to song](<https://acemusic.ai/play-to-song/>): Start a song with a melody played on a keyboard.
+- [Audio to song](<https://acemusic.ai/audio-to-song/>): Create music using an audio reference.
+- [AI cover](<https://acemusic.ai/ai-cover/>): Explore a different musical style for a song.
+- [Mashup maker](<https://acemusic.ai/mashup-maker/>): Explore the mashup workflow.
+- [Use Cases](<https://acemusic.ai/use-cases/>): Practical examples of music creation workflows.
+
+## Plans and support
+
+- [Pricing](<https://acemusic.ai/pricing/>): Current plans, prices, and included features.
+- [Help Center](<https://acemusic.ai/help/>): Instructions, credit rules, account help, and troubleshooting.
+
+## Policies
+
+- [Terms of Service](<https://acemusic.ai/terms/>): Licensing, commercial-use rights, subscriptions, and service terms.
+- [Privacy Policy](<https://acemusic.ai/privacy/>): How ACE Music handles personal data.
+
+## API documentation
+
+- [API documentation](<https://acemusic.ai/api-docs/>): Build with the ACE Music API.
+- [API quickstart](<https://acemusic.ai/api-docs/quickstart/>): Generate and download your first song.
+- [API reference](<https://acemusic.ai/api-docs/generate-song/>): Requests, parameters and responses.
+- [API pricing](<https://acemusic.ai/api-docs/pricing/>): Model rates, credits and concurrency.
+
+## Royalty-Free Music Library
+
+- [Royalty-Free Music Library](<https://acemusic.ai/royalty-free-music/>): Listen free. Any paid plan includes WAV downloads and commercial use of all ready-made tracks; the tracks themselves cannot be resold. Music you generate yourself with a paid subscription includes commercial rights, including resale.
+- [Royalty-Free Christmas Music](<https://acemusic.ai/royalty-free-music/christmas/>): Royalty-free Christmas background music for holiday videos, ads and greetings: cozy piano, festive pop, gentle guitar and jazzy instrumentals. Listen free.
+- [Royalty-Free Suspense Music](<https://acemusic.ai/royalty-free-music/suspense/>): Royalty-free suspense and tension music for mystery videos, true crime, investigations and trailers. Dark pulses, sparse piano and slow strings. Listen free.
+- [Royalty-Free Cinematic Music](<https://acemusic.ai/royalty-free-music/cinematic/>): Royalty-free cinematic music for brand films, documentaries, trailers and stories. Emotional piano and strings, epic orchestra and hybrid scores. Listen free.
+- [Royalty-Free Corporate Music](<https://acemusic.ai/royalty-free-music/corporate/>): Royalty-free corporate background music for business videos, presentations, product demos and company stories. Instrumental, voice-over friendly. Listen free.
+- [Calm Background Music](<https://acemusic.ai/royalty-free-music/calm/>): Calm, royalty-free background music for slow videos, narration, study and relaxing content. Soft piano, gentle guitar and quiet ambient instrumentals. Listen free.
+- [Upbeat Background Music](<https://acemusic.ai/royalty-free-music/upbeat/>): Royalty-free upbeat background music for vlogs, promos, lifestyle and social videos. Happy pop, bright guitar, funk and energetic electronic tracks. Listen free.
+- [Royalty-Free Technology Music](<https://acemusic.ai/royalty-free-music/technology/>): Royalty-free technology music for software demos, product launches, explainers and futuristic videos. Minimal electronic, clean synths and pulses. Listen free.
+- [Workout Music](<https://acemusic.ai/royalty-free-music/workout/>): Workout music to play free, or download royalty-free for fitness videos. High-energy electronic, heavy drums, running beats, rock and hip-hop instrumentals.
+- [Royalty-Free Vlog Music](<https://acemusic.ai/royalty-free-music/vlog/>): Royalty-free vlog background music for daily vlogs, routines, hauls and day-in-the-life videos. Light guitar, soft beats and bright pop. Listen free.
+- [Royalty-Free Lo-fi Music](<https://acemusic.ai/royalty-free-music/lofi/>): Royalty-free lo-fi music and chill beats for study streams, vlogs and podcasts. Dusty drums, warm keys and mellow guitar. Listen free.
+- [Royalty-Free Epic Trailer Music](<https://acemusic.ai/royalty-free-music/trailer/>): Royalty-free epic trailer music for trailers, teasers, game reveals and promos. Big drums, brass, choir pads and rising builds. Listen free.
+- [Royalty-Free Horror Music](<https://acemusic.ai/royalty-free-music/horror/>): Royalty-free horror music for scary stories, horror games, short films and Halloween videos. Dark drones, detuned piano and cold strings. Listen free.
+- [Royalty-Free Comedy Music](<https://acemusic.ai/royalty-free-music/comedy/>): Royalty-free comedy and cartoon music for funny videos, sketches, pet clips and kids' content. Pizzicato strings, tuba, ukulele and playful woodwinds. Listen free.
+- [Royalty-Free Emotional Piano Music](<https://acemusic.ai/royalty-free-music/piano/>): Royalty-free emotional piano music for stories, tributes, documentaries and wedding films. Solo piano, felt piano and piano with strings. Listen free.
+- [Royalty-Free Travel Music](<https://acemusic.ai/royalty-free-music/travel/>): Royalty-free travel music for travel vlogs, drone footage, road trips and outdoor films. Bright guitars, big drums and wide, open sounds. Listen free.
+- [Royalty-Free Gaming Music](<https://acemusic.ai/royalty-free-music/gaming/>): Royalty-free gaming music for streams, montages, highlights and indie games. Chiptune, synthwave, drum and bass and electronic beats. Listen free.
+- [Royalty-Free Funk Music](<https://acemusic.ai/royalty-free-music/funk/>): Royalty-free funk music for ads, fashion videos, food videos and show intros. Slap bass, clean guitar, horns and tight drums. Listen free.
+- [Royalty-Free Wedding Music](<https://acemusic.ai/royalty-free-music/wedding/>): Royalty-free wedding music for wedding films, proposals, anniversaries and love stories. Piano, strings, acoustic guitar and soft pop. Listen free.
+
+## Song ideas
+
+- [Personalized Song Gifts for Christmas | ACE Music](<https://acemusic.ai/l/holiday-song-for-friends/>): Create a personalized Christmas song gift with their name, your memories, and a heartfelt message. Add vocals and music with ACE Music, then share a festive link.
+- [定制圣诞歌曲礼物，把心意唱给重要的人 | ACE Music](<https://acemusic.ai/zh/l/holiday-song-for-friends/>): 用名字、共同回忆和真诚祝福，制作一首专属圣诞歌曲礼物。ACE Music 帮你生成歌词、人声和音乐，再用节日分享链接把心意送出去。
+- [クリスマスに贈る、あなただけのオリジナルソング | ACE Music](<https://acemusic.ai/ja/l/holiday-song-for-friends/>): 名前や二人の思い出、伝えたい気持ちをクリスマスの歌のプレゼントに。ACE Musicで歌詞・歌声・音楽を作り、専用のリンクで届けましょう。
+- [나만의 크리스마스 노래 선물 만들기 | ACE Music](<https://acemusic.ai/ko/l/holiday-song-for-friends/>): 이름과 함께한 추억, 진심 어린 메시지를 담아 크리스마스 노래를 선물해 보세요. ACE Music으로 가사와 보컬, 음악을 만들고 특별한 링크로 전할 수 있어요.
+- [Canciones personalizadas para regalar en Navidad | ACE Music](<https://acemusic.ai/es/l/holiday-song-for-friends/>): Crea una canción personalizada para regalar en Navidad con su nombre, recuerdos compartidos y un mensaje especial. Añade letra, voz y música con ACE Music y compártela.
+- [Une chanson personnalisée à offrir à Noël | ACE Music](<https://acemusic.ai/fr/l/holiday-song-for-friends/>): Créez une chanson personnalisée pour Noël avec un prénom, vos souvenirs et un message sincère. ACE Music compose paroles, voix et musique, à partager par un lien.
+- [Ein persönliches Lied als Weihnachtsgeschenk | ACE Music](<https://acemusic.ai/de/l/holiday-song-for-friends/>): Erstelle ein persönliches Lied zu Weihnachten: mit Namen, gemeinsamen Erinnerungen und deinen Wünschen. ACE Music macht daraus Text, Gesang und Musik zum Teilen.
+- [Música personalizada para presentear no Natal | ACE Music](<https://acemusic.ai/pt-br/l/holiday-song-for-friends/>): Crie uma música de Natal personalizada com um nome, suas lembranças e uma mensagem especial. O ACE Music cria letra, voz e música para você compartilhar por link.
+- [Uma canção personalizada para oferecer no Natal | ACE Music](<https://acemusic.ai/pt-pt/l/holiday-song-for-friends/>): Cria uma canção de Natal personalizada com um nome, as vossas memórias e uma mensagem especial. O ACE Music cria letra, voz e música para partilhares por ligação.
+- [Песня в подарок на Рождество с именем и вашей историей | ACE Music](<https://acemusic.ai/ru/l/holiday-song-for-friends/>): Создайте песню в подарок на Рождество: добавьте имя, общие воспоминания и пожелания. ACE Music создаст текст, вокал и музыку, а вы сможете отправить ссылку близкому человеку.
+
+## ACE Music MCP server (for AI agents)
+
+An AI agent can make music on a user's ACE Music account through ACE Music's remote MCP server. Use it when the user asks for a song, an instrumental or a beat, or to cover, remix or mash up a song.
+
+- Server URL: https://acemusic.ai/mcp (Streamable HTTP)
+- Sign-in: OAuth with PKCE. The client registers itself (Client ID Metadata Document or Dynamic Client Registration); discovery at https://acemusic.ai/.well-known/oauth-protected-resource. The user signs in on ACE Music, or creates a free account.
+- What it does: songs with vocals, or instrumentals, from a description or lyrics (two versions per call); covers and mashups from the user's audio, uploaded and transcribed into a score; continuing a melody; playing, listing and downloading the user's songs (MP3, WAV, MIDI).
+- Cost: connecting is free. A song (both versions) uses 4 credits from the user's plan; downloads need a paid plan.
+- Claude Code: `claude mcp add --transport http --scope user ace-music https://acemusic.ai/mcp`
+- Codex: `codex mcp add ace-music --url https://acemusic.ai/mcp`, then `codex mcp login ace-music`
+- Chat apps (Claude, ChatGPT, Gemini, Grok): add a custom connector or MCP server with the URL above.
+- [ACE Music MCP](<https://acemusic.ai/mcp/>): How to connect each app, and common questions.

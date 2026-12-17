@@ -1,0 +1,196 @@
+AI Mashup Maker — Combine Two Songs Online | ACE Music
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+TWO SONG REFERENCES → A NEW SONG
+AI Mashup Maker
+Bring melodies and lyrics from different songs together.
+Turn two or three songs into a new mashup. Upload audio or choose songs from Library, then rework their melodies and lyrics into a new arrangement.
+Create a mashup
+New to ACE Music? Complete the quick setup, then choose your songs in Create.
+See the steps
+Your songs, rearranged together.
+Connect a verse from one song with a chorus from another, or alternate melodic phrases. ACE Music generates a new performance from their musical material.
+Combine melodies and lyrics
+Bring musical phrases from different songs into one arrangement.
+Shape the arrangement
+Describe how the phrases and sections should alternate or connect.
+Choose a musical direction
+Explore an acoustic, electronic or other style for your mashup.
+HOW IT WORKS
+How to make an AI song mashup
+Open Mashup in Create
+Choose your song references
+Open Mashup in Create. Upload two or three songs or choose them from Library, then wait for processing to finish.
+Review the mashup instruction
+After choosing songs, keep the suggested prompt or describe your own combination and musical style.
+Generate and compare
+Click Generate, then follow progress in Library and compare the generated versions.
+For more control, use Mashup in Custom to adjust the style and combine the source lyrics or use your own.
+Hear the songs and the mashup.
+Song A
+Song B
+Mashup result
+Different ways to bring your songs together
+Trade melodic phrases
+Let phrases from different songs take turns.
+Connect verses and choruses
+Try a verse from one song with a chorus from another.
+Try a different style
+Reimagine the combination with a shared acoustic, pop or electronic feel.
+QUESTIONS
+Mashup maker FAQ.
+What is an AI mashup maker?
+It rearranges melodies and lyrics from different songs and generates a new audio performance.
+Can I combine two songs into one?
+Yes. Upload two or three songs or choose them from Library. At least two songs need a melody that can be identified.
+Does it mix the original recordings together?
+The result is newly generated audio, not a blend of the original recordings. Original voices and exact notes are not guaranteed.
+Can I change the style or lyrics?
+Describe your direction in Idea, or use Mashup in Custom to adjust the style and use combined source lyrics or your own.
+Which models support Mashup?
+Use a model that supports Mashup in Create. ACE-Step 1.5 does not support this feature.
+Can I download or commercially use my mashup?
+Downloads and commercial use depend on your plan. You also need the appropriate rights to the source material.
+View plans and pricing
+ACE MUSIC
+Bring your songs together.
+Start with two songs and explore a new arrangement.
+You act like a zombie
+Just tell me what you seek
+How crazy
+How crazy
+That’s not
+Create a mashup
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Français
+Deutsch
+हिन्दी
+Bahasa Indonesia
+한국어
+Português (Brasil)
+Português (Portugal)
+Русский
+Türkçe
+Tiếng Việt
+ไทย
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

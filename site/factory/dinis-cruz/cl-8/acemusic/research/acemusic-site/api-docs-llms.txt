@@ -1,0 +1,71 @@
+# ACE Music API
+
+> Build music generation, score transcription, and song description with lyrics extraction into your application.
+
+## Instructions for AI agents
+
+- Every page below is Markdown. Any page on https://acemusic.ai/api-docs/ has the same: add `.md` to its address, or ask for it with `Accept: text/markdown`.
+- Core API guide (does not include every documentation page): https://api.acemusic.ai/v1/guide?lang=en
+- Read current pricing at https://acemusic.ai/api-docs/pricing.md and ABC notation rules at https://acemusic.ai/api-docs/score-format.md. These supplement the core guide.
+- OpenAPI 3 specification: https://acemusic.ai/api-docs/openapi.json
+- Base URL `https://api.acemusic.ai`. Send `Authorization: Bearer $ACE_API_KEY`. Keep the key in an environment variable and call the API from server code only, never from a browser or app bundle.
+- Work is asynchronous: `POST /v1/tasks` returns a `task_id`; poll `GET /v1/tasks/{task_id}` about every 5 seconds until `status` is `succeeded` or `failed`.
+- Send an `Idempotency-Key` header (such as a UUID) with every task submission. Within 24 hours, retry an interrupted submission or a retryable submission error with the same key and identical body to avoid duplicate tasks and charges. If a task has failed, check `error.retryable`: when true, submit a new task with a new key; when false, fix the input first. The old key returns the failed task. Uploads ignore idempotency keys.
+- Errors are `{ "error": { "type", "message", "retryable" } }`. Retry only when `retryable` is true, after `retry_after_sec` when given.
+
+## Start here
+
+- [Quickstart](https://acemusic.ai/api-docs/quickstart.md): Submit a task, poll it and download your first song
+- [Introduction](https://acemusic.ai/api-docs/index.md): What the API does and where to start
+- [API pricing](https://acemusic.ai/api-docs/pricing.md): Prices per feature, credit packs and concurrency
+
+## Getting started
+
+- [Overview](https://acemusic.ai/api-docs/overview.md): Generate music, transcribe scores, and extract lyrics through a server-side API.
+- [Quickstart](https://acemusic.ai/api-docs/quickstart.md): Submit a task, poll its status, and download your first song.
+- [Account and API keys](https://acemusic.ai/api-docs/authentication.md): Authenticate requests and manage API keys securely.
+- [Features and models](https://acemusic.ai/api-docs/features.md): Compare supported capabilities, models, inputs and outputs.
+- [API conventions and idempotency](https://acemusic.ai/api-docs/conventions.md): Use authentication, task states, and idempotency keys correctly.
+
+## Guides
+
+- [Generate a song](https://acemusic.ai/api-docs/song-generation.md): Generate a song from style instructions and lyrics, or an ABC score with ACE Music v1.1 Preview.
+- [Transcribe music to a score](https://acemusic.ai/api-docs/score-transcription.md): Read beats, chords, key, structure, ABC scores, and MIDI from audio.
+- [Create a cover song](https://acemusic.ai/api-docs/cover-song.md): Turn an existing song into a new version with the ACE Music API: extract lyrics and an ABC score, choose a style, and generate a cover.
+- [ABC notation, chords and keys](https://acemusic.ai/api-docs/score-format.md): Read ABC scores and interpret the chords and keys returned by score transcription, including Harte labels, inversions and pitch classes.
+- [Describe a song and extract lyrics](https://acemusic.ai/api-docs/song-description.md): Extract a style description and lyrics from audio up to 480 seconds long.
+- [Upload and manage audio](https://acemusic.ai/api-docs/audio-uploads.md): Upload source audio and manage its seven-day lifetime.
+- [Tasks and results](https://acemusic.ai/api-docs/tasks.md): Poll tasks and handle success or failure.
+- [Downloads and file retention](https://acemusic.ai/api-docs/downloads.md): Download and save files before their links expire.
+
+## API reference
+
+- [Submit a task](https://acemusic.ai/api-docs/generate-song.md): Submit a song generation, score transcription, or song description task.
+- [Get a task](https://acemusic.ai/api-docs/get-task.md): Get a task using the ACE Music API.
+- [Upload audio](https://acemusic.ai/api-docs/upload-audio.md): Upload audio using the ACE Music API.
+- [List recent tasks](https://acemusic.ai/api-docs/list-tasks.md): Find recent task IDs and paginate through your account’s tasks. Retrieve full results with the task query endpoint.
+- [Get upload metadata](https://acemusic.ai/api-docs/get-upload.md): Get upload metadata using the ACE Music API.
+- [List active uploads](https://acemusic.ai/api-docs/list-uploads.md): Find active audio uploads and recover an upload ID by file name or upload time.
+- [Delete an upload](https://acemusic.ai/api-docs/delete-upload.md): Delete an upload using the ACE Music API.
+- [Download an upload](https://acemusic.ai/api-docs/download-upload.md): Download an upload using the ACE Music API.
+- [Download a result](https://acemusic.ai/api-docs/download-result.md): Download a result using the ACE Music API.
+
+## Support
+
+- [Billing and credits](https://acemusic.ai/api-docs/billing.md): Understand API balances, charges, and failed-task refunds.
+- [Rate limits](https://acemusic.ai/api-docs/rate-limits.md): Handle account-wide concurrency and upload limits.
+- [Errors and retries](https://acemusic.ai/api-docs/errors.md): Handle API errors without duplicate tasks or charges.
+- [Frequently asked questions](https://acemusic.ai/api-docs/faq.md): Answers about billing, formats, retries, and results.
+
+## Models
+
+- [Choose a model](https://acemusic.ai/api-docs/models.md)
+- [ACE Music v1](https://acemusic.ai/api-docs/models/acemusic-v1.md): Stable model for song and instrumental generation.
+- [ACE Music v1.1 Preview](https://acemusic.ai/api-docs/models/acemusic-v1-1.md): Generate songs from style instructions, lyrics and optional ABC melodies and chords.
+
+## Optional
+
+- [Core API guide](https://api.acemusic.ai/v1/guide?lang=en): core API contract and examples; consult the dedicated pages for current pricing and detailed score-format rules
+- [OpenAPI specification](https://acemusic.ai/api-docs/openapi.json): machine-readable endpoints and schemas
+- [ACE Music MCP](https://acemusic.ai/mcp/): make songs from Claude and other MCP clients
+- [API Terms](https://acemusic.ai/api-terms/)

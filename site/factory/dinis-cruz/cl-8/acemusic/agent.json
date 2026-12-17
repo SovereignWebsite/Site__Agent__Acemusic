@@ -10,12 +10,17 @@
   "fingerprint": "sha256:c122bfec8633e041",
   "signing_fingerprint": "sha256:c6dcb982bc1aec26",
   "key_commit": "74ba6eb",
-  "state": "set up; idle, waiting for Dinis to map his ideas",
+  "state": "plan written from Dinis's brain dump (plan.md); waiting for his paid plan and decisions, and for the platform and delivery repositories",
   "waiting_on": [
     {
-      "what": "Dinis's ideas for this agent (what it is for)",
+      "what": "paid ACE Music plan and the decisions in plan.md section 9",
       "from": "Dinis Cruz",
-      "since": "2026-12-17T13:52:00Z"
+      "since": "2026-12-17T19:13:00Z"
+    },
+    {
+      "what": "platform repository Site__Platform__AceMusic and a Classical-Mashups delivery repository (R14: infra creates)",
+      "from": "cl-8.maestro, to route to infra and the services factory",
+      "since": "2026-12-17T19:17:00Z"
     }
   ],
   "ace_music": {
@@ -23,5 +28,10 @@
     "songs_in_library": 4,
     "credits_spent_by_this_agent": 0
   },
-  "updated": "2026-12-17T13:57:26Z"
+  "updated": "2026-12-17T19:17:00Z",
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__Acemusic",
+    "platform": "SovereignWebsite/Site__Platform__AceMusic (requested)",
+    "delivery": "SovereignWeb-Site/Site__Delivery__F-00NN__Classical-Mashups (requested)"
+  }
 }

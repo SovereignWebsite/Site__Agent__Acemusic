@@ -1,0 +1,176 @@
+ACE Music v1.1 Preview: Music Generation Guided by a Score
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+Compose first. Generate next.
+ACE Music v1.1 Preview
+A melody takes shape before the music begins.
+ACE Music v1.1 Preview is a music generation model that plans melody and harmony before generating songs. Create online in ACE Music from text, lyrics or your own melody.
+Start creating
+From score to sound
+Plan melody and harmony. Then generate a song.
+ACE Music v1.1 Preview writes a score in ABC notation before generating audio. The score sets out the melody, rhythm and chords that guide the song.
+Think of it as composing first, then performing. You provide the inspiration; the model develops it into music.
+Start with your material
+Hum it. Play it. Or bring your MIDI.
+Hum a melody, play it on a keyboard or upload a MIDI file. Use your melody as the starting point for a song.
+Explore melody-based creation
+Keep refining
+Keep shaping the melody and chords.
+Edit the melody and chords in ACE Music’s Songwriting Assistant, then use ACE Music v1.1 Preview to generate a song from your changes.
+Each generation is a new performance, so the sound may differ even when the score stays the same.
+Choose the model for you
+How does ACE Music v1.1 Preview differ from ACE Music v1?
+Choose ACE Music v1 when you want to start with a description or lyrics.
+ACE Music v1.1 Preview adds score planning before sound generation and supports creation based on melodies and scores. Try ACE Music v1.1 Preview if you already have a melody or want to develop music around specific notes and chords.
+Before you start
+Frequently asked questions
+Do I need to read music?
+No. Describe music and enter lyrics as usual, and let the model plan the score. You can also start with your own melody or MIDI.
+What is ABC notation?
+It is a text-based music notation format that can represent pitch, rhythm, chords and more. ACE Music v1.1 Preview uses it to organize musical content before generating sound. It is not a complete recording project containing every instrument.
+Where can I use ACE Music v1.1 Preview?
+Log in to ACE Music and choose ACE Music v1.1 Preview on the Create page. If you’re new to ACE Music, finish the initial setup first.
+What does Preview mean in ACE Music v1.1 Preview?
+This is a preview release, and the model continues to improve. Results may vary. Try it with your own musical ideas and share your feedback.
+ACE MUSIC V1.1 PREVIEW
+Your next song starts with your idea.
+Choose ACE Music v1.1 Preview on the Create page. New to ACE Music? Finish the initial setup first.
+You act like a zombie
+Just tell me what you seek
+How crazy
+How crazy
+That’s not
+Start creating
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Français
+Deutsch
+हिन्दी
+Bahasa Indonesia
+한국어
+Português (Brasil)
+Português (Portugal)
+Русский
+Türkçe
+Tiếng Việt
+ไทย
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

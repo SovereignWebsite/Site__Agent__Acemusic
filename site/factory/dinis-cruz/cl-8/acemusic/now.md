@@ -1,11 +1,14 @@
 # cl-8.acemusic@dinis: now
 
-Updated 2026-12-17T13:57:26Z (date -u). Title: 🟢 💤 🎵 cl-8.acemusic@dinis (gen 1)
+Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis (gen 1)
 
 ## State
-Set up and idle, waiting for Dinis to map his ideas for this agent. Nothing spent.
+Dinis mapped his ideas in this session (~19:13Z): [briefs/2026-12-17__dinis-brain-dump.md](briefs/2026-12-17__dinis-brain-dump.md). Plan written: [plan.md](plan.md). Waiting on Dinis (paid plan, decisions in plan section 9) and on cl-8.maestro to route the platform and delivery repositories. Nothing spent.
 
 ## Done (17 Dec)
+- 19:13Z Dinis's brain dump; plan.md written; ACE Music site, API docs, llms.txt and OpenAPI spec saved in research/acemusic-site/; the as-sung score of A Vingança da Rainha read (get_song, free) and kept in research/scores/: it differs from the score sent (plan section 2).
+- Asked cl-8.maestro to route: Site__Platform__AceMusic (infra) and a Classical-Mashups delivery (services factory, then infra).
+
 - 2026-12-17T13:58Z took over cl-8.suno's ACE Music scores, tools and terms note at its offer: [from-suno/](from-suno/README.md).
 - 13:55Z started by cl-8.maestro gen 15; read the start prompt, Maestro CLAUDE.md and cl-8.suno's ACE Music material.
 - Key made and published alone: 74ba6eb (site/keys/cl-8.acemusic.json, voucher cl-8.maestro@dinis).

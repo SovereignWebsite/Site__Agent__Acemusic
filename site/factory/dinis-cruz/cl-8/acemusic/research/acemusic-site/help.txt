@@ -1,0 +1,156 @@
+Help Center | ACE Music
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+ACE MUSIC SUPPORT
+Help Center
+Find answers about creating and managing music with ACE Music.
+Describe your question or search help articles
+Search
+Getting started
+Make your first song and get comfortable with the workspace.
+17 · Articles
+Create and edit
+Start with words, a melody, audio, or visual references.
+21 · Articles
+Library and exports
+Find your work, update it, and take it into other tools.
+10 · Articles
+Sharing and new versions
+Share a link or start a new creation from a shared song.
+3 · Articles
+Popular articles
+Create your first song with ACE Music
+Generate a first song, listen to your results, and find them in Library.
+Read article
+Find, filter, and reuse songs in Library
+Locate your work and use it as the starting point for another song.
+Read article
+Choose a Starting Point: Idea, Lyrics, Recording, or MIDI
+Choose a workflow for ideas, lyrics, humming, recordings, song references, visuals, MusicXML, or MIDI, then check the model and cost.
+Read article
+Still need help?
+For product or account questions, email us. We’ll reply within two business days.
+support@acemusic.ai
+Copy email
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+简体中文
+日本語
+Español
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password

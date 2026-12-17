@@ -1,0 +1,264 @@
+ACE Music API Documentation
+Skip to content
+ACE Music
+Menu
+Features
+Start with words
+AI Music Generator
+Describe the music you want
+Lyrics to Song
+Turn your lyrics into a song
+Start with a melody
+Play with Keyboard
+Play notes to start a song
+Audio to Song
+Develop humming or a recording
+Remix a song
+AI Cover
+Try a different musical style
+Mashup Maker
+Combine song references
+#1 Music Model
+ACE Studio
+The smart DAW
+(opens in a new tab)
+Discover
+Royalty-Free Music
+Find ready-made music for your projects.
+Song ideas
+Find inspiration and create a song for any occasion.
+All Tools
+Explore tools for your next music project.
+MCP
+API
+Pricing
+Log in
+Sign up for free
+Sign up
+Search documentation
+Documentation menu
+Introduction
+Getting started
+Overview
+Quickstart
+Account and API keys
+Features and models
+API conventions and idempotency
+Guides
+Generate a song
+Transcribe music to a score
+Create a cover song
+ABC notation, chords and keys
+Describe a song and extract lyrics
+Upload and manage audio
+Tasks and results
+Downloads and file retention
+API reference
+POST
+Submit a task
+GET
+Get a task
+POST
+Upload audio
+GET
+List recent tasks
+GET
+Get upload metadata
+GET
+List active uploads
+DEL
+Delete an upload
+GET
+Download an upload
+GET
+Download a result
+Support
+Billing and credits
+Rate limits
+Errors and retries
+Frequently asked questions
+Models & pricing
+Models
+API pricing
+For AI agents
+llms.txt
+OpenAPI spec
+API guide (Markdown)
+MCP server
+Legal
+API Terms
+Get API key
+Developer console
+Home
+/
+API docs
+ACE Music API Documentation
+Copy page
+View as Markdown
+LLMs index
+Open in ChatGPT
+Open in Claude
+Build music generation, score transcription, and song description with lyrics extraction into your application.
+Read the quickstart
+Get an API key
+Submit
+POST /v1/tasks
+Send a style and lyrics. The price is held, not charged.
+Poll
+GET /v1/tasks/{task_id}
+About every 5 seconds until it succeeds or fails.
+Download
+result.songs[].url
+mp3, wav or flac. Links last 7 days.
+Your first request
+Submit a song · Shell
+Copy
+IDEMPOTENCY_KEY="${ACE_IDEMPOTENCY_KEY:-$(uuidgen)}"
+printf 'Idempotency-Key: %s\n' "$IDEMPOTENCY_KEY"
+curl --fail-with-body --silent --show-error --max-time 300 -X POST "https://api.acemusic.ai/v1/tasks" \
+-H "Authorization: Bearer $ACE_API_KEY" \
+-H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+-H "Content-Type: application/json" \
+--data-binary @- <<'JSON'
+{
+"capability": "song_generate",
+"params": {
+"model": "acemusic1.1-preview",
+"caption": "Lo-fi hip hop, mellow male vocal, dusty drums, warm Rhodes",
+"lyrics": "[Verse]\nCoffee on the window sill\n[Chorus]\nTake it slow, take it slow",
+"formats": [
+"mp3",
+"wav"
+]
+}
+}
+JSON
+Browse the documentation
+Getting started
+Overview
+Quickstart
+Account and API keys
+Features and models
+Guides
+Generate a song
+Transcribe music to a score
+Create a cover song
+ABC notation, chords and keys
+API reference
+Submit a task
+Get a task
+Upload audio
+List recent tasks
+Support
+Billing and credits
+Rate limits
+Errors and retries
+Frequently asked questions
+Models & pricing
+Choose a model
+ACE Music v1
+ACE Music v1.1 Preview
+API pricing
+Coding agents
+Set up with your coding agent
+Paste this into Claude Code, Cursor or Codex. It reads the docs and writes the integration for you.
+Prompt
+Copy
+Add ACE Music song generation to my project. First read https://acemusic.ai/api-docs/llms.txt and follow the quickstart. My API key is in the ACE_API_KEY environment variable; call the API from server code only.
+llms.txt
+OpenAPI spec
+API guide (Markdown)
+MCP server
+Questions about the API? Contact:
+api@acemusic.ai
+View as Markdown
+On this page
+Your first request
+Browse the documentation
+Set up with your coding agent
+ACE Music
+Make songs from words, melodies and recordings.
+© 2026 Timedomain, Inc.
+English
+English
+Products
+AI Music Generator
+Play with Keyboard
+AI Cover
+Lyrics to Song
+Audio to Song
+Mashup Maker
+Tools
+Vocal Remover
+Stem Splitter
+Audio to MIDI
+Key & BPM Finder
+Chord Progression Generator
+All Tools
+Models
+ACE Music v1
+ACE Music v1.1
+Preview
+ACE Music v1 Flash
+ACE-Step 1.5
+Discover
+Royalty-Free Music
+Song ideas
+Use Cases
+Resources
+ACE Music API
+ACE Music MCP
+Help Center
+Press Kit
+Pricing
+ACE Studio
+(opens in a new tab)
+Legal
+Terms of Use
+Privacy Policy
+API Terms
+Cookie settings
+Log in to ACE Music
+Continue with Google
+Or
+Forgot password?
+Log in
+New to ACE Music?
+Sign up
+Signed up with a phone number?
+Log in with phone
+Ready to make music?
+Create an account to get started
+Continue with Google
+Or
+Sign up
+Already have an account?
+Log in
+Log in with phone number
+Send code
+By tapping Send code, you agree to receive a text message with a code.
+Log in
+Use email instead
+Verify your email
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Verify it’s you
+You’re logging in from a new device. We sent a 6-digit code to
+Resend code
+Back
+Continue
+Reset your password
+We’ll send a 6-digit code to your email
+Back
+Send code
+Reset your password
+We sent a 6-digit code to
+Resend code
+Back
+Continue
+Set a new password
+Use 8–20 characters with both letters and numbers. Other devices will be signed out.
+Back
+Save password
