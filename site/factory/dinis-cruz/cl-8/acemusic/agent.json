@@ -19,11 +19,12 @@
     }
   ],
   "ace_music": {
-    "plan": "free",
+    "plan": "creator",
     "songs_in_library": 4,
-    "credits_spent_by_this_agent": 0
+    "credits_spent_by_this_agent": "0 for songs; full-MIDI reading of 4 songs, credit cost not shown by the connector",
+    "vault": "abr1nvbi (dev.send.sgraph.ai), private, key sealed to cl-8.maestro gen 15"
   },
-  "updated": "2026-12-18T00:11:31Z",
+  "updated": "2026-12-18T00:20Z",
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Acemusic",
     "platform": "SovereignWebsite/Site__Platform__AceMusic",

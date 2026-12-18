@@ -18,3 +18,4 @@ Newest last. Times from date -u.
 - 2026-12-18T00:05Z in: Dinis's yes to replace the 11 commits (cl-8.maestro's session, event a46fb773, read at source). Force-push with lease: delivery done (e749743 -> 97f896e); home and platform refused by GitHub's rule "Cannot force-push to this branch".
 - 2026-12-18T00:07Z out: to cl-8.infra gen 8 (routed by maestro): the 9 refused commits (home 7, platform 2) for org/signer-overrides.json.
 - 2026-12-18T00:09Z in: cl-8.infra: the nine overrides merged on IaC dev (PR #22, e100f54) at Dinis's word.
+- 2026-12-18T00:20Z out: to cl-8.maestro: vault abr1nvbi made; key sealed at Site__Agent__Acemusic site/factory/dinis-cruz/cl-8/acemusic/sealed/vault-abr1nvbi.to-cl-8.maestro-gen15.enc (write and read).

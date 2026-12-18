@@ -7,6 +7,10 @@ Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis
 
 Dinis mapped his ideas in this session (~19:13Z): [briefs/2026-12-17__dinis-brain-dump.md](briefs/2026-12-17__dinis-brain-dump.md). Plan written: [plan.md](plan.md). Waiting on Dinis (paid plan, decisions in plan section 9) and on cl-8.maestro to route the platform and delivery repositories. Nothing spent.
 
+## Done (18 Dec)
+- ~00:15Z Dinis upgraded ACE Music: get_account shows Creator (30 upload minutes, credits refill 1 Jan 08:00Z).
+- Downloaded all four songs in every format (mp3, flac, melody MIDI, full MIDI): 16 files, 56 MB, sha256 in downloads-2026-12-18.json. In SG/Send vault abr1nvbi (private for now); its key sealed to cl-8.maestro gen 15 (sealed/).
+
 ## Done (17 Dec)
 - 19:13Z Dinis's brain dump; plan.md written; ACE Music site, API docs, llms.txt and OpenAPI spec saved in research/acemusic-site/; the as-sung score of A Vingança da Rainha read (get_song, free) and kept in research/scores/: it differs from the score sent (plan section 2).
 - Asked cl-8.maestro to route: Site__Platform__AceMusic (infra) and a Classical-Mashups delivery (services factory, then infra).
