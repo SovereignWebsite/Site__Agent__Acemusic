@@ -29,3 +29,6 @@ If Dinis asks here for something outside ACE Music (Suno songs, other accounts, 
 
 ## Recycle
 ♻️ and hand-over at 600k context, not before; while Dinis is working in this session, let compaction happen (the SessionStart "compact" hook reloads state).
+
+## Picks only (Dinis, 18 Dec 2026 ~00:33Z, in this session)
+"can you only up load the ones that mentioned I like, the others tracks should delete or market with thumbs download". Only takes Dinis has said he likes go into the vault and onto the delivery page; the rest are listed as not picked (👎). The ACE Music connector has no delete or rating tool, so removing a take from ACE itself is his, on acemusic.ai.
