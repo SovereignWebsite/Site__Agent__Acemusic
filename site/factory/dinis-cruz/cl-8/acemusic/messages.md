@@ -25,3 +25,4 @@ Newest last. Times from date -u.
 - 2026-12-18T00:40Z in: Dinis: mashup of the Rondo and the aria, MP3 first. Built locally (A minor, 4/4, 136 bpm, 57 bars), rendered a plain sketch MP3 (no ACE credits), sent it; F-0045 9ae9736.
 - 2026-12-18T00:45Z in: Dinis: mashup again without slow bits, starting with the aria's triplet section. v2 built (43 bars, 1:17), sketch sent; F-0045 6e37d2f.
 - 2026-12-18T00:52Z in: Dinis: render v2 in Brazilian jazz. Samba jazz takes so_d8c7ae7d (107 s, vju95pd2mief), so_f20c02df (144 s, 6phg5n6r6sdh); MP3s sent; pick pending.
+- 2026-12-18T02:35Z in: Dinis liked one samba take (not named) but it did not follow the melody; asked for guitarra portuguesa following the melody. Takes so_bd672d14 (161 s, aj8uxqxisht7), so_6c54d875 (170 s, vieg8pynpkqg); 86% of our notes in order vs 18% for samba; MP3s sent; platform 2cbe3b9.
