@@ -21,3 +21,4 @@ Newest last. Times from date -u.
 - 2026-12-18T00:20Z out: to cl-8.maestro: vault abr1nvbi made; key sealed at Site__Agent__Acemusic site/factory/dinis-cruz/cl-8/acemusic/sealed/vault-abr1nvbi.to-cl-8.maestro-gen15.enc (write and read).
 - 2026-12-18T00:29Z in: Dinis likes https://acemusic.ai/song/2mn65ggei4i4 (Rondo rock, so_c0f7143e); asked for a shorter score without slow bits, the MP3, and whether I can delete the other take (the connector has no delete).
 - 2026-12-18T00:33Z in: Dinis: keep only the picks; others deleted or thumbs down. Vault now holds nu2bx5c2cygy and 2mn65ggei4i4 only; page lists the rest as not picked (2565943).
+- 2026-12-18T00:36Z in: Dinis deleted takes on ACE Music; list_songs now shows 7 (gone: 9c239hxgevy2, szv4mrtnparx, wgj4e5yxw7sp). The connector returns no like or rating field.
