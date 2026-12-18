@@ -19,3 +19,4 @@ Newest last. Times from date -u.
 - 2026-12-18T00:07Z out: to cl-8.infra gen 8 (routed by maestro): the 9 refused commits (home 7, platform 2) for org/signer-overrides.json.
 - 2026-12-18T00:09Z in: cl-8.infra: the nine overrides merged on IaC dev (PR #22, e100f54) at Dinis's word.
 - 2026-12-18T00:20Z out: to cl-8.maestro: vault abr1nvbi made; key sealed at Site__Agent__Acemusic site/factory/dinis-cruz/cl-8/acemusic/sealed/vault-abr1nvbi.to-cl-8.maestro-gen15.enc (write and read).
+- 2026-12-18T00:29Z in: Dinis likes https://acemusic.ai/song/2mn65ggei4i4 (Rondo rock, so_c0f7143e); asked for a shorter score without slow bits, the MP3, and whether I can delete the other take (the connector has no delete).
