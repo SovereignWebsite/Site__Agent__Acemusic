@@ -3,7 +3,7 @@
 Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis (gen 1)
 
 ## State
-🟡 🙋 since 2026-12-17T23:31:11Z: no page of mine has deployed. The signer check refuses all 11 of my commits (trailers in the wrong paragraph). Fix ready (re-signed rewrite on local branch fixed-trailers in each clone); the force-push needs Dinis's yes, or he gives an owner override.
+🟢 since 2026-12-18T00:11:31Z: signer block cleared (delivery force-push on Dinis's yes; home and platform by infra's overrides, IaC PR #22). All three repositories deploy. Delivery page: https://sovereignweb-site.github.io/Site__Delivery__F-0045__Classical-Mashups/
 
 Dinis mapped his ideas in this session (~19:13Z): [briefs/2026-12-17__dinis-brain-dump.md](briefs/2026-12-17__dinis-brain-dump.md). Plan written: [plan.md](plan.md). Waiting on Dinis (paid plan, decisions in plan section 9) and on cl-8.maestro to route the platform and delivery repositories. Nothing spent.
 

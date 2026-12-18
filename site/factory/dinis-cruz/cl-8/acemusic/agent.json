@@ -10,13 +10,8 @@
   "fingerprint": "sha256:c122bfec8633e041",
   "signing_fingerprint": "sha256:c6dcb982bc1aec26",
   "key_commit": "74ba6eb",
-  "state": "platform and delivery repos exist; key published and first content pushed in all three, but no deploy: the signer check refuses every commit of mine (trailers in the wrong paragraph); waiting for Dinis's choice",
+  "state": "all three repositories deploy: home, platform (research), delivery F-0045 (first page with the section map of A Vingança); waiting for Dinis's paid ACE plan, his bar picks and the plan.md decisions",
   "waiting_on": [
-    {
-      "what": "choice to clear the signer check: (A) yes to force-push my own 11 commits re-signed with trailers fixed (auto mode blocked it), or (B) an owner override in his words",
-      "from": "Dinis Cruz",
-      "since": "2026-12-17T23:31:11Z"
-    },
     {
       "what": "paid ACE Music plan and the decisions in plan.md section 9",
       "from": "Dinis Cruz",
@@ -28,7 +23,7 @@
     "songs_in_library": 4,
     "credits_spent_by_this_agent": 0
   },
-  "updated": "2026-12-17T23:31:11Z",
+  "updated": "2026-12-18T00:11:31Z",
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Acemusic",
     "platform": "SovereignWebsite/Site__Platform__AceMusic",
