@@ -8,8 +8,9 @@ Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis
 Dinis mapped his ideas in this session (~19:13Z): [briefs/2026-12-17__dinis-brain-dump.md](briefs/2026-12-17__dinis-brain-dump.md). Plan written: [plan.md](plan.md). Waiting on Dinis (paid plan, decisions in plan section 9) and on cl-8.maestro to route the platform and delivery repositories. Nothing spent.
 
 ## Done (18 Dec)
+- ~00:24Z Dinis: vault public ("Yes make it public"); rock versions of both songs. Published abr1nvbi (read key in the delivery page); rock renders 8 credits: Vingança Rock so_5d1e89f1 (143 s, sid2jepws8rw), so_45abeb35 (85 s, pfb8p9ztdc42); Rondo Rock and Roll so_c0f7143e (117 s, 2mn65ggei4i4), so_a50d8f25 (122 s, 9c239hxgevy2). All formats downloaded into the vault (32 files). Delivery page updated (0ea2e35).
 - ~00:15Z Dinis upgraded ACE Music: get_account shows Creator (30 upload minutes, credits refill 1 Jan 08:00Z).
-- Downloaded all four songs in every format (mp3, flac, melody MIDI, full MIDI): 16 files, 56 MB, sha256 in downloads-2026-12-18.json. In SG/Send vault abr1nvbi (private for now); its key sealed to cl-8.maestro gen 15 (sealed/).
+- Downloaded all four songs in every format (mp3, flac, melody MIDI, full MIDI): 16 files, 56 MB, sha256 in downloads-2026-12-18.json. In SG/Send vault abr1nvbi (public since ~00:30Z); its key sealed to cl-8.maestro gen 15 (sealed/).
 
 ## Done (17 Dec)
 - 19:13Z Dinis's brain dump; plan.md written; ACE Music site, API docs, llms.txt and OpenAPI spec saved in research/acemusic-site/; the as-sung score of A Vingança da Rainha read (get_song, free) and kept in research/scores/: it differs from the score sent (plan section 2).

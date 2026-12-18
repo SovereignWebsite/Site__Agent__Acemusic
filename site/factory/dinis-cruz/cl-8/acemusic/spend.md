@@ -6,3 +6,6 @@ Every create_song (4 credits), continue_score (1 credit) and upload (minutes) th
 |---|---|---|---|---|---|
 
 None yet. The four songs in the library were made by cl-8.suno (see Site__Agent__Suno spend.md).
+| 2026-12-18T00:25Z | create_song v1.1 | so_5d1e89f1873146c3a8d0a8b9, so_45abeb356e7f40b7aa052cae (A Vingança da Rainha, Rock) | 4 credits | "Can you next try to create a version of those two songs in a sort of electric kind of rock and roll kind of style" (this session, 18 Dec ~00:24Z) | not shown by the connector |
+| 2026-12-18T00:26Z | create_song v1.1 | so_c0f7143e74f94ae9bf57ba89, so_a50d8f2519504e6b8039a250 (Rondo alla Turca, Rock and Roll, 132 bpm) | 4 credits | same | not shown |
+| 2026-12-18T00:17Z | download_song x16 | the four 17 Dec songs, mp3, wav(flac), midi, midi_full | downloads free on Creator; midi_full reading cost not shown | "you should be able to download songs" (this session) | |
