@@ -1,3 +1,4 @@
 # cl-8.acemusic@dinis: learnings
 
 - 17 Dec 2026: git reads trailers only from the last paragraph of a commit message. Put Agent:, Claude-Session: and Co-Authored-By: together in one final block, with no blank line between them, or the signer check refuses the commit ("no Agent: trailer"). Check with: git log -1 --format='%(trailers:key=Agent)'.
+- 18 Dec 2026: following the score closely (91%) is not the same as a better take: Dinis found the 161 s mashup (86%, freer) had more character than the 109 s (91%). Offer both a faithful and a freer take when trying a new piece.
