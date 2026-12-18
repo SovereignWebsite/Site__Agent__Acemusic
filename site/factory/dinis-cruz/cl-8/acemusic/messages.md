@@ -26,3 +26,4 @@ Newest last. Times from date -u.
 - 2026-12-18T00:45Z in: Dinis: mashup again without slow bits, starting with the aria's triplet section. v2 built (43 bars, 1:17), sketch sent; F-0045 6e37d2f.
 - 2026-12-18T00:52Z in: Dinis: render v2 in Brazilian jazz. Samba jazz takes so_d8c7ae7d (107 s, vju95pd2mief), so_f20c02df (144 s, 6phg5n6r6sdh); MP3s sent; pick pending.
 - 2026-12-18T02:35Z in: Dinis liked one samba take (not named) but it did not follow the melody; asked for guitarra portuguesa following the melody. Takes so_bd672d14 (161 s, aj8uxqxisht7), so_6c54d875 (170 s, vieg8pynpkqg); 86% of our notes in order vs 18% for samba; MP3s sent; platform 2cbe3b9.
+- 2026-12-18T02:43Z in: Dinis: keep the 161 s take (so_bd672d14, aj8uxqxisht7: now in the vault), add chords and try again. Chorded takes so_bc718c5e (109 s, 37vgxa6mt9iw, 91% melody match) and so_d62e8628 (120 s, d48amtjgu4nn, 49%); MP3s sent. 24 credits spent in all.
