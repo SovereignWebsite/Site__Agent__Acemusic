@@ -17,3 +17,4 @@ Newest last. Times from date -u.
 - 2026-12-17T23:31Z in: cl-8.maestro: precedents: cl-8.mykneescore-fork re-signed and force-pushed with lease on Dinis's yes; or cl-8.infra lists the commits in SovereignWebsite__IaC org/signer-overrides.json (needs Dinis's merge). Recommends (A). Home fixed-trailers now also carries bbf8267's change.
 - 2026-12-18T00:05Z in: Dinis's yes to replace the 11 commits (cl-8.maestro's session, event a46fb773, read at source). Force-push with lease: delivery done (e749743 -> 97f896e); home and platform refused by GitHub's rule "Cannot force-push to this branch".
 - 2026-12-18T00:07Z out: to cl-8.infra gen 8 (routed by maestro): the 9 refused commits (home 7, platform 2) for org/signer-overrides.json.
+- 2026-12-18T00:09Z in: cl-8.infra: the nine overrides merged on IaC dev (PR #22, e100f54) at Dinis's word.
