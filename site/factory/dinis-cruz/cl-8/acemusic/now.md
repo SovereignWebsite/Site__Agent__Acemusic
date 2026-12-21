@@ -3,7 +3,7 @@
 Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis (gen 1)
 
 ## State
-2026-12-21T20:49Z: four-part site live for F-0045 (https://sovereignweb-site.github.io/Site__Delivery__F-0045__Classical-Mashups/). Sugar Plum Fairy: melody being transcribed from a public-domain IMSLP edition by a sub-agent (output: scratchpad sugarplum/sugar-plum.abc); then sketch, then ACE render on guitarra portuguesa (Dinis said yes 21 Dec, 4 credits). Waiting on Dinis: verdicts on Mountain King, Für Elise, Toccata; whether to re-render the corrected Mountain King. 36 ACE credits spent by this agent.
+2026-12-21T20:49Z: four-part site live for F-0045 (https://sovereignweb-site.github.io/Site__Delivery__F-0045__Classical-Mashups/). Sugar Plum Fairy rendered 21 Dec (151 s, djtv6bus9wrc; 152 s, 6p4ccqep4qnp), sent to Dinis. Waiting on Dinis: verdicts on Mountain King, Für Elise, Toccata, Sugar Plum Fairy; whether to re-render the corrected Mountain King. 40 ACE credits spent by this agent.
 
 ## Done (18 Dec)
 - ~00:24Z Dinis: vault public ("Yes make it public"); rock versions of both songs. Published abr1nvbi (read key in the delivery page); rock renders 8 credits: Vingança Rock so_5d1e89f1 (143 s, sid2jepws8rw), so_45abeb35 (85 s, pfb8p9ztdc42); Rondo Rock and Roll so_c0f7143e (117 s, 2mn65ggei4i4), so_a50d8f25 (122 s, 9c239hxgevy2). All formats downloaded into the vault (32 files). Delivery page updated (0ea2e35).

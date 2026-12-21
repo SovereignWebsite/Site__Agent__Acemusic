@@ -16,3 +16,4 @@ None yet. The four songs in the library were made by cl-8.suno (see Site__Agent_
 | 2026-12-18T02:50Z | create_song v1.1 | so_82749526affc47aba5b0379d, so_e33bac4905a042fbbde5d952 (Mountain King, guitarra, chords) | 4 credits | "After can you try those other classical songs you proposed" (this session, ~02:47Z) | not shown |
 | 2026-12-18T02:50Z | create_song v1.1 | so_0da69487cb9e41c0b9be5b9d, so_63ddc81d85264a329f0ed2dc (Für Elise, guitarra, chords) | 4 credits | same | not shown |
 | 2026-12-18T02:50Z | create_song v1.1 | so_ac6c7555dd62477eb8b3a2f9, so_bd7a013536cf4154aba63ac7 (Toccata in D minor, guitarra, chords) | 4 credits | same | not shown |
+| 2026-12-21T20:51Z | create_song v1.1 | so_f7baa1c4fc224c1baad8133b, so_f3981e4a6ee646ee809df2ab (Sugar Plum Fairy, guitarra, chords) | 4 credits | "yes, do the Sugar Plum Fairy on guitarra portuguesa" (this session, 21 Dec ~20:34Z) | not shown |
