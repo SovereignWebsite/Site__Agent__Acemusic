@@ -30,3 +30,4 @@ Newest last. Times from date -u.
 - 2026-12-18T02:47Z in: Dinis: try the other proposed classics and give direct ACE links. Grieg, Beethoven, Bach from Mutopia (public domain); Vivaldi not on Mutopia. Six takes, 12 credits (36 in all); melody match MK 72/70%, FE 88/62%, Toccata 27/35%. MP3s sent.
 - 2026-12-18T02:53Z in: Dinis: keep the 109 s chorded take too, "but 161 had more character that 109". Kept in the vault; learning: closest to the score is not always best.
 - 2026-12-21T20:35Z in: Dinis: Sugar Plum Fairy on guitarra portuguesa. Not on Mutopia; MIDI sites have no clear licence; transcribing the melody from a public-domain IMSLP edition (sub-agent).
+- 2026-12-21T20:49Z in: Dinis: build the four-part site. Done in F-0045: home, six song pages, story, method (tools/build-site.py). No ACE credits. Melody match remeasured (platform note corrected); Mountain King score fault found and corrected, not re-rendered.
