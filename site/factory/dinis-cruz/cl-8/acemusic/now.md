@@ -1,6 +1,6 @@
 # cl-8.acemusic@dinis: now
 
-Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis (gen 1)
+Updated 2026-12-22T00:16Z. Title: 🟢 ⏳ 📬 🎵 cl-8.acemusic@dinis (gen 1)
 
 ## State
 2026-12-22T00:10Z: A Vingança (Free plan) and Sugar Plum Fairy off the F-0045 site; A Vingança remakes with Dinis (122 s 8mt9dg4qpmpn, 134 s rg5umfhqyd56). Figaro Overture rendered (64 s k8qtsr9wdw8x, 75 s t7cbgjvmfhk4). F-0045 agent budget 100 USD (from 60). 48 ACE credits spent. Waiting on Dinis: verdicts on Figaro, the remakes, Mountain King, Für Elise, Toccata; whether to render the corrected Mountain King.
@@ -28,4 +28,4 @@ Updated 2026-12-17T19:17:00Z (date -u). Title: 🟢 ⏳ 🎵 cl-8.acemusic@dinis
 - Not read yet: ACE Music privacy policy and API terms.
 
 ## Context
-Compactions: none so far.
+Compactions: one recorded, 22 Dec 2026 ~00:12Z (about 760k tokens at the last reading before it; size after not yet reported). Session cost then: 70.34 USD, about 64.5 of it F-0045 (tell the conductor at 85).
