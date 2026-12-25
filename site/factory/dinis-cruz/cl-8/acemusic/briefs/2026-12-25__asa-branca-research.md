@@ -36,3 +36,13 @@ Dinis's screenshots of the Instituto Claro page showed the podcast's credits: "A
 
 ## Counsel, 25 Dec 15:21Z: hold
 Signed opinion: Site__Agent__Counsel dev 56fa891, site/factory/dinis-cruz/cl-8/opinions/2026-12-25__asa-branca.json (as reported in its message). Go only with a dated source from before 1947 showing the folk melody (a notation, or an archive record of Cego Oliveira's recording), our transcription following it, and a note-by-note comparison with the 1947 melody. Ângelo's word and Siqueira 1956 are not enough. A different title, a credit to the tradition and to Cego Oliveira, and an AI label. Nothing published or rendered until counsel sees the evidence and Dinis says yes.
+
+## The Salles article, passages on the folk song read (PDF from Dinis, 25 Dec)
+Pedro Paulo Salles, Eutomia 25(1), 2019. This replaces the search-result notes above.
+- p. 109: Gonzaga said the song already circulated among sertão singers, author unknown and with some differences; he knew it from his father's accordion, with new verses each time (quoting Dreyfus, 1997, p. 120).
+- p. 109: Siqueira gives two variants that circulated in the region (1956, p. 17; 1978, p. 187), "infelizmente sem a data de registro" (no date of collection). One came from the Borborema plateau, Paraíba.
+- p. 109: Both have "undeniable" similarities of melody, rhythm and verse to the 1947 song. The difference named: theirs are in the Lydian mode, the 1947 song is in the Mixolydian. Neither has Gonzaga's accordion refrain, which he created.
+- p. 113: tempos 84 and 88 a minute, against about 120 for Gonzaga in 1952.
+- p. 114: Siqueira's 1956 notation reproduced (Tema No. 13, eight bars of 2/4, a variant of part B only). Evidence, not to be copied.
+- Compared with our draft from Cego Oliveira: the same plan of phrases stepping down to the home note, but not the same notes. Ours has the flattened seventh (Mixolydian), like the 1947 song; Siqueira's has the raised fourth (Lydian).
+- Result: counsel's condition (a dated source from before 1947) is not met. The article does not support Ângelo's statement that Siqueira's notation came before Gonzaga's recording; it says the date is unknown. Asa Branca stays on hold.

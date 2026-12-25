@@ -46,3 +46,4 @@ Newest last. Times from date -u.
 - 2026-12-25T15:16Z in: Dinis: the Eutomia site seems down; screenshots of the Instituto Claro page. Its podcast contains Cego Oliveira's folk version; draft score and plain sketch made (no ACE credits), sent to Dinis; counsel asked whether the tune may be used.
 - 2026-12-25T15:20Z in: Dinis found the Eutomia article on the Wayback Machine, showing page 1 only. out: direct PDF link, asked for the PDF or the score pages.
 - 2026-12-25T15:21Z in: counsel gen 7: Asa Branca on hold until a dated pre-1947 source is found (56fa891).
+- 2026-12-25T15:28Z in: Dinis sent the full Salles PDF; read: Siqueira's variants are undated, so counsel's condition is not met; Asa Branca stays on hold.

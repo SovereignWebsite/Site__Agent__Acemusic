@@ -3,7 +3,7 @@
 Updated 2026-12-22T00:16Z. Title: 🟢 ⏳ 📬 🎵 cl-8.acemusic@dinis (gen 1)
 
 ## State
-2026-12-25T14:40Z: Asa Branca researched (briefs/2026-12-25__asa-branca-research.md), waiting for Dinis to share the Eutomia article. Since 22 Dec: A Vingança (Free plan) and Sugar Plum Fairy off the F-0045 site; A Vingança remakes with Dinis (122 s 8mt9dg4qpmpn, 134 s rg5umfhqyd56). Figaro Overture rendered (64 s k8qtsr9wdw8x, 75 s t7cbgjvmfhk4). F-0045 agent budget 100 USD (from 60). 48 ACE credits spent. Waiting on Dinis: verdicts on Figaro, the remakes, Mountain King, Für Elise, Toccata; whether to render the corrected Mountain King.
+2026-12-25T14:40Z: Asa Branca researched (briefs/2026-12-25__asa-branca-research.md), on hold: no source dated before 1947 (counsel 56fa891). Since 22 Dec: A Vingança (Free plan) and Sugar Plum Fairy off the F-0045 site; A Vingança remakes with Dinis (122 s 8mt9dg4qpmpn, 134 s rg5umfhqyd56). Figaro Overture rendered (64 s k8qtsr9wdw8x, 75 s t7cbgjvmfhk4). F-0045 agent budget 100 USD (from 60). 48 ACE credits spent. Waiting on Dinis: verdicts on Figaro, the remakes, Mountain King, Für Elise, Toccata; whether to render the corrected Mountain King.
 
 ## Done (18 Dec)
 - ~00:24Z Dinis: vault public ("Yes make it public"); rock versions of both songs. Published abr1nvbi (read key in the delivery page); rock renders 8 credits: Vingança Rock so_5d1e89f1 (143 s, sid2jepws8rw), so_45abeb35 (85 s, pfb8p9ztdc42); Rondo Rock and Roll so_c0f7143e (117 s, 2mn65ggei4i4), so_a50d8f25 (122 s, 9c239hxgevy2). All formats downloaded into the vault (32 files). Delivery page updated (0ea2e35).
