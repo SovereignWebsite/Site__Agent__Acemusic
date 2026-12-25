@@ -47,3 +47,4 @@ Newest last. Times from date -u.
 - 2026-12-25T15:20Z in: Dinis found the Eutomia article on the Wayback Machine, showing page 1 only. out: direct PDF link, asked for the PDF or the score pages.
 - 2026-12-25T15:21Z in: counsel gen 7: Asa Branca on hold until a dated pre-1947 source is found (56fa891).
 - 2026-12-25T15:28Z in: Dinis sent the full Salles PDF; read: Siqueira's variants are undated, so counsel's condition is not met; Asa Branca stays on hold.
+- 2026-12-25T15:36Z in: Dinis, after counsel's hold: "Well if you have Asa Branca melody let's see if AceMusic does it". out: private test rendered (Toada do Sertão, 4 credits, 52 in all): 109 s bbrrguqc6kad (notes in order 64%, phrases 12%), 138 s 9pcsgdw74kba (64%, 24%); both longer than the 65 s written. Not on the site or in the vault; counsel's hold on publishing stands.
