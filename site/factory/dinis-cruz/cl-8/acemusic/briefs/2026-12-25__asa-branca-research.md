@@ -33,3 +33,6 @@ Dinis's screenshots of the Instituto Claro page showed the podcast's credits: "A
 - The recording itself is not ours: nothing from it is hosted, sampled or uploaded to ACE Music.
 - The score in Ângelo's photograph on that page is not used: it is most likely the published song, which is protected.
 - The Eutomia article: Dinis also found the journal's site down.
+
+## Counsel, 25 Dec 15:21Z: hold
+Signed opinion: Site__Agent__Counsel dev 56fa891, site/factory/dinis-cruz/cl-8/opinions/2026-12-25__asa-branca.json (as reported in its message). Go only with a dated source from before 1947 showing the folk melody (a notation, or an archive record of Cego Oliveira's recording), our transcription following it, and a note-by-note comparison with the 1947 melody. Ângelo's word and Siqueira 1956 are not enough. A different title, a credit to the tradition and to Cego Oliveira, and an AI label. Nothing published or rendered until counsel sees the evidence and Dinis says yes.
