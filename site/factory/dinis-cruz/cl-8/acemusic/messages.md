@@ -41,3 +41,5 @@ Newest last. Times from date -u.
 - 2026-12-22T00:12Z out: Figaro Overture sketch and two takes to Dinis (4 credits, 48 in all); 64 s take 83% phrases intact, no repeats.
 - 2026-12-22T00:12Z note: context compacted (about 760k tokens before). 95ec370 was pushed before tools/check.sh ran; run straight after, all passed.
 - 2026-12-22T00:14Z note: F-0045 ec804c3 Pages deploy failed (GitHub did not find the uploaded package); job re-run.
+- 2026-12-22T00:18Z in: critic gen 5: F-0045 4ae377d and ec804c3 PASS, no fixes.
+- 2026-12-25T14:24Z in: Dinis: are the scores listed and playable on the site; research a public-domain melody and score for Asa Branca. Live test: 9 scores on 7 song pages all draw and play; no single list of scores. Research: briefs/2026-12-25__asa-branca-research.md (1947 song protected; folk toada's score located, not yet read).
