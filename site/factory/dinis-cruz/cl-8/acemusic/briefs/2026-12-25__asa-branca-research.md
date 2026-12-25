@@ -22,3 +22,14 @@ Search results only; neither the article nor the books have been read.
 1. Read the scores, and compare them note by note with the 1947 song.
 2. Siqueira wrote them down after the 1947 hit, so they may carry some of it.
 3. Siqueira died in 1992, so his edition is not old enough for counsel's rule (author dead over 70 years, no modern edition). Counsel to say whether the tune alone may be used.
+
+## Update, 25 Dec ~15:20Z: the folk version, heard
+Dinis's screenshots of the Instituto Claro page showed the podcast's credits: "Asa Branca (Domínio popular), na interpretação de Cego Oliveira". The podcast was transcribed by machine and the passages below read from that transcript.
+- About 5:41 to 6:22: Cego Oliveira, a blind rabeca player, sings the folk version. Assis Ângelo says he recorded "a Asa Branca original" at the end of the 1930s.
+- About 6:27 to 6:43: Ângelo says João Baptista Siqueira wrote down words and melody in the Paraíba sertão before Gonzaga had recorded his. This is Ângelo's word; no dated document has been seen. It corrects the worry above only if it is confirmed: Siqueira's books are from 1956 and 1978.
+- About 2:23 to 3:08: Ângelo: a song of the anonymous people, known since the turn of the 19th to the 20th century; "ninguém sabe quem foi que fez".
+- A draft score of the folk tune was made by ear and pitch tracking (12 bars of 2/4, about 88 a minute, home note F, flattened seventh). It fits both excerpts better than 60 shuffles of its own notes (0.208 against a best of 0.163; 0.184 against 0.152). Rhythm and ornaments are approximate. Kept in the scratchpad, not published, until counsel answers.
+- Not done: a reliable comparison with the 1947 melody (the pitch tracker could not follow Gonzaga's clip).
+- The recording itself is not ours: nothing from it is hosted, sampled or uploaded to ACE Music.
+- The score in Ângelo's photograph on that page is not used: it is most likely the published song, which is protected.
+- The Eutomia article: Dinis also found the journal's site down.

@@ -43,3 +43,4 @@ Newest last. Times from date -u.
 - 2026-12-22T00:14Z note: F-0045 ec804c3 Pages deploy failed (GitHub did not find the uploaded package); job re-run.
 - 2026-12-22T00:18Z in: critic gen 5: F-0045 4ae377d and ec804c3 PASS, no fixes.
 - 2026-12-25T14:24Z in: Dinis: are the scores listed and playable on the site; research a public-domain melody and score for Asa Branca. Live test: 9 scores on 7 song pages all draw and play; no single list of scores. Research: briefs/2026-12-25__asa-branca-research.md (1947 song protected; folk toada's score located, not yet read).
+- 2026-12-25T15:16Z in: Dinis: the Eutomia site seems down; screenshots of the Instituto Claro page. Its podcast contains Cego Oliveira's folk version; draft score and plain sketch made (no ACE credits), sent to Dinis; counsel asked whether the tune may be used.
